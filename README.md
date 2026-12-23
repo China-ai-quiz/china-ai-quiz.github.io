@@ -49,9 +49,9 @@ not equally solid:
 
 ## Design
 
-The front page, logo collage, layout and score titles are Zilan's design. The page uses black and white plus three
-colors: olive, light gray and dark gray. Olive was chosen because none of the AI labs we checked uses it as a brand
-color.
+The front page, logo collage and score titles are Zilan's design. The colors, type and thin outlines follow GovAI's
+website (governance.ai): midnight blue, light gray text, lilac, pale lilac and slate, with Lora headings. GovAI's body
+font, Proxima Nova, is licensed to its own site, so the quiz uses Figtree, a similar free font.
 
 ## Files
 
