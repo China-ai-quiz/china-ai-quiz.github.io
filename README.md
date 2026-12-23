@@ -49,9 +49,12 @@ not equally solid:
 
 ## Design
 
-The front page, logo collage and score titles are Zilan's design. The colors, type and thin outlines follow GovAI's
-website (governance.ai): midnight blue, light gray text, lilac, pale lilac and slate, with Lora headings. GovAI's body
-font, Proxima Nova, is licensed to its own site, so the quiz uses Figtree, a similar free font.
+The look is modeled on the Japanese designer Kazumasa Nagai: black and white plus mustard, rust red and teal, with
+rounded frames and tapering corners as on his 1960s covers. The results screen borrows the white cover, spotted creature
+and paper band of a book about his work. The drawings are original. Zilan had the idea for the front page logo collage
+and wrote the score titles.
+
+Fonts: Archivo for text and Besley for the large figures.
 
 ## Files
 
@@ -63,3 +66,7 @@ font, Proxima Nova, is licensed to its own site, so the quiz uses Figtree, a sim
 The logo shapes come from Lobe Icons (MIT license, included in the files). The logos belong to their owners.
 
 The page can record guesses anonymously through a Google Form, but that is switched off, so no guesses are sent anywhere.
+
+A sign saying "You beat x% of people on this question" is also built but switched off. It needs a Google Form to collect
+answers and a published summary of them; the settings are in `CROWD` in the script. It appears only once a question has
+100 answers.
