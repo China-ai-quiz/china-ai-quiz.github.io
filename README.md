@@ -1,7 +1,7 @@
-# How big are China's AI startups?
+# How big are Chinese AI companies?
 
-A five-question guessing quiz by Cheryl Wu and Zilan Qian. For each question you drag a bar to guess how a Chinese
-AI company (DeepSeek, Z.ai or Moonshot AI) compares with OpenAI or Anthropic. The quiz then shows the answer, its
+A five-question guessing quiz by Cheryl Wu and Zilan Qian. For each question you guess how a Chinese AI
+company (DeepSeek, Z.ai or Moonshot AI) compares with OpenAI or Anthropic. The quiz then shows the answer, its
 sources and your score.
 
 This is a draft.
@@ -10,6 +10,9 @@ This is a draft.
 
 Open https://cherylwu3.github.io/rsi-quiz-china/. The page is published from this repository, so a change pushed to
 `main` appears there after a minute or two. It asks search engines not to list it.
+
+To guess, drag the bar or type in the box beside it. The box takes numbers (5,300 or $200k), fractions (1/100),
+percentages (1%) and decimals. A fraction or percentage always means a share of the US company's figure.
 
 An exact guess earns 100 points, falling to 0 for a guess 10 times too high or too low.
 
@@ -43,11 +46,19 @@ not equally solid:
 - **Revenue:** both figures come from anonymous sources cited in the press.
 - **Money raised:** from company filings. Z.ai's total is a lower bound.
 
+## Design
+
+The front page, logo collage, layout and score titles are Zilan's design. The page uses black and white plus three
+colors: olive, light gray and dark gray. Olive was chosen because none of the AI labs we checked uses it as a brand
+color.
+
 ## Files
 
 - `index.html`: the whole quiz. The questions, answers, notes and sources are in the list called `Q` near the top of
   the script.
 - `card.png`: the preview image shown when the link is shared. It is made from `card.html`; the command is in a comment
   at the top of that file.
+
+The logo shapes come from Lobe Icons (MIT license, included in the files). The logos belong to their owners.
 
 The page can record guesses anonymously through a Google Form, but that is switched off, so no guesses are sent anywhere.

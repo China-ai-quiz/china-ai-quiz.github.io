@@ -3,165 +3,238 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>China AI lab quiz</title>
+<title>How big are Chinese AI companies?</title>
 <meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#101010">
 <meta name="description" content="Guess how DeepSeek, Z.ai and Moonshot AI compare with OpenAI and Anthropic. A five-question quiz by Cheryl Wu and Zilan Qian.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="How big are China’s AI startups?">
+<meta property="og:title" content="How big are Chinese AI companies?">
 <meta property="og:description" content="Guess how DeepSeek, Z.ai and Moonshot AI compare with OpenAI and Anthropic. A five-question quiz by Cheryl Wu and Zilan Qian.">
 <meta property="og:url" content="https://cherylwu3.github.io/rsi-quiz-china/">
 <meta property="og:image" content="https://cherylwu3.github.io/rsi-quiz-china/card.png">
 <meta property="og:image:width" content="2400">
 <meta property="og:image:height" content="1260">
-<meta property="og:image:alt" content="How big are China’s AI startups? A quiz by Cheryl Wu and Zilan Qian.">
+<meta property="og:image:alt" content="How big are Chinese AI companies? A quiz by Cheryl Wu and Zilan Qian.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lora:wght@700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
 <style>
-/* Riverbed design rules.
-   Eight colors, four text sizes (2rem, 1.25rem, 1rem, 0.9rem), no all-caps, no boxes around content. */
-:root{color-scheme:light;
-  --paper:#FAFAF8;--ink:#1A2744;--navy:#2B5797;--text:#3A3A3A;--gray:#666666;--white:#FFFFFF;--line:#E0DDD6;--fog:#C8D1E0;
-  /* Chart colors, used only inside the two charts: US navy, China brick, gold for the answer. */
-  --us:#2B5797;--cn:#B04040;--gold:#C9973B;
+/* Black and white plus three colors: olive, light gray, dark gray. Olive was picked because no frontier AI
+   company uses it as a brand color. No tints, gradients or transparency, so nothing adds a fourth. */
+:root{color-scheme:dark;--black:#101010;--white:#FFFFFF;--olive:#A9AD6B;--gray:#B5B5B5;--dark:#3A3A3A;
   --serif:Lora,Georgia,serif;--sans:"Source Sans 3","Segoe UI",system-ui,sans-serif}
 *{box-sizing:border-box;min-width:0}
-html{font-size:17px;scroll-padding-top:16px}
-body{margin:0;background:var(--paper);color:var(--text);font:400 1rem/1.7 var(--sans);overflow-x:clip}
-p{margin:0}
-a{color:var(--navy);text-underline-offset:.18em;transition:color .2s}
-a:hover{color:var(--ink)}
+[hidden]{display:none!important}
+body{margin:0;background:var(--black);color:var(--white);font:400 17px/1.55 var(--sans);overflow-x:clip}
+h1,h2,h3,p{margin:0}
+h1,h2{font-family:var(--serif);font-weight:700;text-wrap:balance}
+h1{font-size:clamp(2.8rem,6.2vw,4.8rem);line-height:1.1;letter-spacing:-.035em;max-width:21ch}
+h2{font-size:clamp(1.85rem,4vw,3rem);line-height:1.2;letter-spacing:-.025em;max-width:29ch}
 b{font-weight:600}
-.wrap{max-width:820px;margin:0 auto;padding:0 24px}
-h1,h2{font-family:var(--serif);font-weight:700;color:var(--ink);line-height:1.3;margin:0;text-wrap:balance}
-h1{font-size:2rem}
-h2{font-size:1.25rem}
+a{color:var(--olive);text-underline-offset:3px}
+a:hover{color:var(--white)}
+button,input{font:inherit}
+button{cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible,.drag:focus-visible{outline:2px solid var(--white);outline-offset:4px}
+[tabindex="-1"]:focus{outline:none}
 .small{font-size:.9rem;line-height:1.5;color:var(--gray)}
-header{padding-top:40px}
-.lede{margin-top:16px}
-header .small{margin-top:8px}
-header .wrap::after{content:"";display:block;margin-top:24px;border-top:1px solid var(--line)}
-main{padding:24px 0 80px}
-.spec{margin-top:8px}
-.chart{display:grid;gap:16px;margin-top:24px}
-.row{display:grid;grid-template-columns:minmax(0,10.5em) minmax(0,1fr) 5em;align-items:center;gap:16px}
-.nm{font-weight:600}
-.nm small{display:block;font-weight:400;font-size:.9rem;line-height:1.5;color:var(--gray)}
-.trk{position:relative;height:40px}
-.trk::before{content:"";position:absolute;left:0;top:-8px;bottom:-8px;border-left:1px solid var(--line)}
-.bar{position:absolute;left:0;top:0;bottom:0;width:0;min-width:3px;transition:width .7s cubic-bezier(.2,.7,.2,1)}
-.bar.us{background:var(--us)}
-.bar.cn{background:var(--cn);min-width:0}
-.bar.gs{border:2px dashed var(--ink);background:transparent}
+.shell{max-width:1040px;margin:auto;padding:0 36px}
+.mast{height:82px;display:flex;align-items:center;justify-content:space-between;gap:20px;border-bottom:2px solid var(--white);position:relative;overflow:hidden}
+.mast::after{content:"";position:absolute;right:15px;top:-19px;width:39px;height:106px;transform:skew(-29deg);background:var(--olive);box-shadow:15px 0 0 -9px var(--black),25px 0 0 -9px var(--olive);pointer-events:none}
+.wordmark,.wordmark:hover{font-size:1.2rem;font-weight:600;color:var(--white);text-decoration:none}
+.mast-right{display:flex;align-items:center;gap:14px;padding-right:82px;font-size:.9rem;font-weight:600}
+.progress{display:flex;gap:5px}
+.progress i{width:17px;height:4px;background:var(--dark)}
+.progress i.on{background:var(--olive)}
+main{min-height:calc(100vh - 165px)}
+/* Front page */
+.welcome{padding:36px 0 45px}
+.collage{aspect-ratio:3/1;overflow:hidden}
+.collage svg{display:block;width:100%;height:100%}
+.headline{display:grid;grid-template-columns:minmax(0,1fr) 78px;gap:22px;align-items:end;margin:38px 0 28px}
+.slash{height:84px;width:36px;background:var(--olive);transform:skew(-29deg);justify-self:center;margin-bottom:5px}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:6px solid var(--olive)}
+.step{padding:21px 20px 24px 0;display:grid;grid-template-columns:22px 1fr;gap:4px 10px;align-content:start}
+.step+.step{padding-left:22px;border-left:1px solid var(--dark)}
+.step span{font-weight:600;color:var(--gray);line-height:1.4}
+.step h3{font-size:1.2rem;line-height:1.25;font-weight:600}
+.step p{grid-column:2;font-size:.95rem;line-height:1.5;color:var(--gray)}
+.rules{padding-top:16px;margin-top:24px;border-top:1px solid var(--dark)}
+/* Buttons */
+.button{display:inline-flex;align-items:center;justify-content:center;gap:24px;min-height:50px;padding:11px 25px;background:var(--olive);color:var(--black);border:1px solid var(--olive);border-radius:2px;font-weight:600;text-decoration:none;transition:background-color .15s,border-color .15s,color .15s}
+.button:hover{background:var(--white);border-color:var(--white);color:var(--black)}
+#start{margin-top:12px;min-width:210px;min-height:54px;font-size:1.1rem;justify-content:space-between;background:var(--white);border-color:var(--white)}
+#start:hover{background:var(--olive);border-color:var(--olive)}
+.button.second{background:none;border-color:var(--gray);color:var(--white)}
+.button.second:hover{border-color:var(--white)}
+.textbtn{border:0;background:none;color:var(--olive);padding:10px 0;font-weight:600}
+.textbtn:hover{color:var(--white)}
+/* Question */
+.quiz,.results{max-width:880px;margin:auto;padding:46px 0 64px}
+.spec{margin:12px 0 23px;max-width:70ch}
+.chart{border-top:5px solid var(--olive)}
+.row{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) 6.2em;align-items:center;gap:18px;padding:19px 0;border-bottom:1px solid var(--dark)}
+.nm{font-weight:600;display:flex;align-items:center;gap:11px}
+.nm small{display:block;font-weight:400;font-size:.9rem;line-height:1.4;color:var(--gray)}
+.mark{width:27px;height:27px;flex-shrink:0}
+.trk{position:relative;height:32px;background:var(--dark)}
+.bar{position:absolute;left:0;top:0;bottom:0;width:0;min-width:3px;transition:width .6s cubic-bezier(.2,.7,.2,1)}
+.bar.us{background:var(--white)}
+.bar.cn{background:var(--olive);min-width:0}
+.bar.gs{border:2px dashed var(--olive);background:var(--black);min-width:4px}
+.chart:not(.pre) .bar.cn{min-width:3px}
+.chart:not(.pre) .q{display:none}
+.q{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--gray)}
 /* While guessing, the dashed bar is the control: .drag is its touch area, ::after its handle. */
 .pre .bar{transition:none}
-.pre .bar.gs::after{content:"";position:absolute;top:-6px;bottom:-6px;right:-10px;width:8px;background:var(--ink)}
-.drag{position:absolute;inset:-8px -16px;cursor:ew-resize;touch-action:pan-y;-webkit-user-select:none;user-select:none}
-.q{position:absolute;left:16px;top:50%;transform:translateY(-50%);color:var(--gray)}
-.chart:not(.pre) .q{display:none}
-.chart:not(.pre) .bar.cn{min-width:3px}
+.pre .bar.gs::after{content:"";position:absolute;top:-7px;bottom:-7px;right:-8px;width:8px;background:var(--white)}
+.drag{position:absolute;inset:-14px -16px;cursor:ew-resize;touch-action:pan-y;-webkit-user-select:none;user-select:none}
 .val{font-weight:600;text-align:right;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
-.cap{margin-top:16px}
-/* Running text stays near 75 characters a line. */
-.cap,.panel>p,.more .small{max-width:40em}
-.panel{margin-top:24px}
-.panel>p+p{margin-top:8px}
-button,a.btn{display:inline-flex;align-items:center;font:600 .9rem/1.5 var(--sans);min-height:44px;padding:8px 24px;border:0;border-radius:4px;background:var(--navy);color:var(--white);cursor:pointer;text-decoration:none;transition:background-color .2s,color .2s,box-shadow .2s}
-button:hover,a.btn:hover{background:var(--ink);color:var(--white)}
-.drag:focus-visible,button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
-.go{margin-top:24px}
-button.txt{background:none;color:var(--navy);padding:8px 0}
-button.txt:hover{background:none;color:var(--ink)}
-.more{margin-top:16px}
-.more summary{cursor:pointer;font-size:.9rem;font-weight:600;color:var(--navy);transition:color .2s}
-.more summary:hover{color:var(--ink)}
-.more .small{margin-top:8px}
-.dots{display:grid;gap:16px;margin-top:24px}
-.drow{display:grid;grid-template-columns:minmax(0,12em) minmax(0,1fr) 3em;gap:16px;align-items:center}
+.row.cn .val{color:var(--olive)}
+/* The guess's number is a box you can type in. 17px text keeps iPhones from zooming in. */
+.val input{width:100%;min-height:44px;padding:6px 10px;border:1px solid var(--gray);border-radius:2px;background:var(--black);color:var(--white);font-weight:600;font-size:17px;text-align:right}
+.val input:hover{border-color:var(--white)}
+.val input[aria-invalid=true]{border:2px solid var(--white)}
+.cap{margin-top:16px;max-width:78ch}
+.panel{margin-top:20px}
+.panel p+p{margin-top:8px}
+.go{margin-top:22px}
+.feedback{border-left:5px solid var(--olive);padding:4px 0 4px 16px}
+.more{margin-top:18px;max-width:75ch}
+.more summary{color:var(--olive);cursor:pointer;font-weight:600}
+.more summary:hover{color:var(--white)}
+.more p{margin-top:9px}
+/* Results */
+.rank{position:relative;border-top:6px solid var(--olive);border-bottom:1px solid var(--dark);padding:27px 0 30px}
+.rank::after{content:"";position:absolute;right:25px;top:24px;width:32px;height:80px;transform:skew(-29deg);background:var(--olive)}
+.rank h2{font-size:clamp(2.6rem,6vw,4.8rem);line-height:1.12;max-width:calc(100% - 72px);margin:5px 0 22px}
+.score{display:flex;gap:14px;align-items:baseline;flex-wrap:wrap;color:var(--gray)}
+.score b{font-size:clamp(2.3rem,5vw,3.8rem);line-height:1;color:var(--olive);font-variant-numeric:tabular-nums}
+.rank p{margin-top:18px;color:var(--gray)}
+.acts{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px;margin-top:25px}
+.review{font-family:var(--serif);font-weight:700;font-size:1.35rem;margin-top:38px}
+.dots{display:grid;gap:16px}
+.drow{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 3em;gap:18px;align-items:center}
+.drow .nm{display:block}
 .drow .pt{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
-.axis{position:relative;height:34px;border-bottom:1px solid var(--line)}
+.axis{position:relative;height:34px;border-bottom:1px solid var(--dark)}
 .tick{position:absolute;bottom:0;height:8px;border-left:1px solid var(--gray)}
 .tick.par{top:0;height:auto}
 .seg{position:absolute;top:50%;height:2px;background:var(--gray);transform:translateY(-50%)}
-.m{position:absolute;top:50%;width:16px;height:16px;border-radius:50%;transform:translate(-50%,-50%)}
-.m.a,.k.a{background:var(--gold)}
-.m.g,.k.g{background:var(--white);border:2px solid var(--ink)}
-.k{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:-1px;margin:0 8px 0 16px}
+.m{position:absolute;top:50%;width:14px;height:14px;border-radius:50%;transform:translate(-50%,-50%)}
+.m.a,.k.a{background:var(--olive)}
+.m.g,.k.g{background:var(--black);border:2px solid var(--white)}
+.k{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:-1px;margin:0 6px 0 15px}
 .lg{white-space:nowrap}
 .axl .axis{border:0;height:24px}
-.axl span{position:absolute;transform:translateX(-50%);font-size:.9rem;line-height:1.5;color:var(--gray);white-space:nowrap}
-/* End labels sit inside the axis so they are not cut off on phones. */
+.axl span{position:absolute;transform:translateX(-50%);font-size:.9rem;color:var(--gray);white-space:nowrap}
 .axl span:first-child{transform:none}
 .axl span:last-child{transform:translateX(-100%)}
-.who{margin-top:24px}
+.who{margin-top:28px}
 .opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
-button.opt{background:none;color:var(--navy);box-shadow:inset 0 0 0 1px var(--navy);padding:8px 16px;min-height:40px}
-button.opt:hover{background:none;color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
-button.opt[aria-pressed=true]{background:var(--navy);color:var(--white)}
-.thx{margin-top:8px;min-height:1.5em}
-.acts{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;margin-top:24px}
-footer{background:var(--ink);padding:40px 16px;display:flex;flex-wrap:wrap;justify-content:center;gap:24px}
-footer a{display:inline-flex;align-items:center;gap:8px;color:var(--fog);font-size:.9rem;font-weight:600;text-decoration:none}
-footer a:hover{color:var(--white)}
-footer svg{width:18px;height:18px;fill:currentColor;flex-shrink:0}
+.opt{background:none;border:1px solid var(--gray);border-radius:2px;color:var(--white);padding:8px 16px;min-height:44px}
+.opt:hover{border-color:var(--white)}
+.opt[aria-pressed=true]{background:var(--olive);border-color:var(--olive);color:var(--black)}
+footer{border-top:1px solid var(--dark);padding:21px 0 28px}
+footer a{color:inherit}
 @media(max-width:760px){.axl span.o{display:none}}
-@media(max-width:600px){.wrap{padding:0 16px}h1{font-size:1.6rem}main{padding-bottom:56px}}
-@media(max-width:520px){
-  .row{grid-template-columns:minmax(0,1fr) 4.8em;row-gap:4px}.nm{grid-column:1/-1}.nm small{display:inline;margin-left:8px}
-  .trk::before{top:0;bottom:0}
-  .drow{grid-template-columns:minmax(0,1fr) 2.6em}.drow .nm{grid-column:1/-1}.axl>div:first-child{display:none}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(max-width:700px){
+  .shell{padding:0 18px}
+  .mast{height:65px}.wordmark,.wordmark:hover{font-size:1rem}.mast-right{padding-right:43px;gap:8px;font-size:.85rem}
+  .mast::after{right:5px;top:-10px;width:19px;height:82px;box-shadow:10px 0 0 -6px var(--black),17px 0 0 -6px var(--olive)}
+  .progress{gap:3px}.progress i{width:9px}
+  .welcome{padding:26px 0 30px}.headline{margin:29px 0 24px;grid-template-columns:minmax(0,1fr) 32px;gap:12px}
+  h1{font-size:clamp(2.15rem,8vw,3.5rem)}.slash{width:17px;height:57px;margin-bottom:3px}
+  .steps{grid-template-columns:1fr;border-top-width:5px}.step,.step+.step{padding:13px 0 15px;border-left:0;grid-template-columns:17px 1fr}.step+.step{border-top:1px solid var(--dark)}
+  .quiz,.results{padding:32px 0 46px}
+  .row{grid-template-columns:minmax(0,1fr) 5.6em;gap:6px 18px;padding:13px 0}.row .nm{grid-column:1/-1}.row .nm small{display:inline;margin-left:8px}
+  .mark{width:22px;height:22px}
+  .drow{grid-template-columns:minmax(0,1fr) 2.4em;gap:5px 12px}.drow .nm{grid-column:1/-1}.axl>div:first-child{display:none}
+  .rank{padding:22px 0 26px}.rank::after{right:12px;width:18px;height:54px}.rank h2{max-width:calc(100% - 44px)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
 </style>
+<!--
+Icon assets: Lobe Icons
+MIT License
+
+Copyright (c) 2023 LobeHub
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
 </head>
 <body>
-<header>
-  <div class="wrap">
-    <h1>How big are China’s AI startups?</h1>
-    <p class="lede">Guess how DeepSeek, Z.ai and Moonshot&nbsp;AI compare with OpenAI and Anthropic.</p>
-    <p class="small">Scoring: 100 points for an exact guess, falling to 0 for a guess 10 times too high or too low.</p>
-    <p class="small" id="rec" hidden>We record your guesses anonymously.</p>
-    <p class="small">By Cheryl Wu and Zilan Qian</p>
-  </div>
-</header>
-
+<div class="shell">
+<header class="mast"><a class="wordmark" href="#" id="home">China AI Quiz 2027</a><div class="mast-right"><span id="edition">5 questions</span><span id="count" hidden></span><div class="progress" id="progress" aria-hidden="true" hidden></div></div></header>
 <main>
-  <div class="wrap" id="stage">
-    <h2 id="qt">How many employees does DeepSeek have?</h2>
-    <p class="small spec" id="sp">Question 1 of 5 · All staff, not only researchers</p>
+  <section class="welcome" id="welcome">
+    <div class="collage" id="collage" role="img" aria-label="Collage of the DeepSeek, Moonshot AI, Z.ai, MiniMax, StepFun and Doubao logos"></div>
+    <div class="headline"><h1>How big are Chinese AI companies?</h1><span class="slash" aria-hidden="true"></span></div>
+    <div class="steps">
+      <div class="step"><span>1</span><h3>Take the quiz</h3><p>Make five guesses about how Chinese AI companies compare with OpenAI and Anthropic.</p></div>
+      <div class="step"><span>2</span><h3>See the answers</h3><p>Compare your guesses with the reported figures and see where the biggest gaps are.</p></div>
+      <div class="step"><span>3</span><h3>Get your score</h3><p>See your ranking at the end, based on how close your guesses are.</p></div>
+    </div>
+    <button class="button" id="start">Start the quiz <span aria-hidden="true">→</span></button>
+    <div class="rules small"><p>Scoring: 100 points for an exact guess, falling to 0 for a guess 10 times too high or too low.</p><p id="rec" hidden>We record your guesses anonymously.</p></div>
+  </section>
+  <section class="quiz" id="stage" hidden>
+    <h2 id="qt" tabindex="-1"></h2>
+    <p class="small spec" id="sp"></p>
     <div class="chart pre" id="chart"></div>
-    <p class="small cap" id="cap">Employees.</p>
-    <div class="panel" id="panel" aria-live="polite"></div>
-  </div>
+    <p class="small cap" id="cap"></p>
+    <div class="panel" id="panel"></div>
+  </section>
+  <section class="results" id="results" hidden></section>
 </main>
-
-<footer>
-  <a href="mailto:cheryl.wu@yale.edu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>Email</a>
-  <a href="https://x.com/cherylwoooo" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>X</a>
-  <a href="https://greatdivergence.com" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22.539 8.242H1.46V5.406h21.08v2.836zM1.46 10.812V24l9.56-5.26L20.54 24V10.812H1.46zM22.54 0H1.46v2.836h21.08V0z"/></svg>Substack</a>
-</footer>
-
-
+<footer class="small">By <a href="https://x.com/cherylwoooo" target="_blank" rel="noopener">Cheryl Wu</a> and <a href="https://x.com/ZilanQian" target="_blank" rel="noopener">Zilan Qian</a></footer>
+</div>
 <script>
 {
+// Logo shapes: Lobe Icons (MIT, notice above). The marks belong to their owners and are drawn in the page's own colors.
+const paths={
+'DeepSeek':`<path d="M23.748 4.482c-.254-.124-.364.113-.512.234-.051.039-.094.09-.137.136-.372.397-.806.657-1.373.626-.829-.046-1.537.214-2.163.848-.133-.782-.575-1.248-1.247-1.548-.352-.156-.708-.311-.955-.65-.172-.241-.219-.51-.305-.774-.055-.16-.11-.323-.293-.35-.2-.031-.278.136-.356.276-.313.572-.434 1.202-.422 1.84.027 1.436.633 2.58 1.838 3.393.137.093.172.187.129.323-.082.28-.18.552-.266.833-.055.179-.137.217-.329.14a5.526 5.526 0 01-1.736-1.18c-.857-.828-1.631-1.742-2.597-2.458a11.365 11.365 0 00-.689-.471c-.985-.957.13-1.743.388-1.836.27-.098.093-.432-.779-.428-.872.004-1.67.295-2.687.684a3.055 3.055 0 01-.465.137 9.597 9.597 0 00-2.883-.102c-1.885.21-3.39 1.102-4.497 2.623C.082 8.606-.231 10.684.152 12.85c.403 2.284 1.569 4.175 3.36 5.653 1.858 1.533 3.997 2.284 6.438 2.14 1.482-.085 3.133-.284 4.994-1.86.47.234.962.327 1.78.397.63.059 1.236-.03 1.705-.128.735-.156.684-.837.419-.961-2.155-1.004-1.682-.595-2.113-.926 1.096-1.296 2.746-2.642 3.392-7.003.05-.347.007-.565 0-.845-.004-.17.035-.237.23-.256a4.173 4.173 0 001.545-.475c1.396-.763 1.96-2.015 2.093-3.517.02-.23-.004-.467-.247-.588zM11.581 18c-2.089-1.642-3.102-2.183-3.52-2.16-.392.024-.321.471-.235.763.09.288.207.486.371.739.114.167.192.416-.113.603-.673.416-1.842-.14-1.897-.167-1.361-.802-2.5-1.86-3.301-3.307-.774-1.393-1.224-2.887-1.298-4.482-.02-.386.093-.522.477-.592a4.696 4.696 0 011.529-.039c2.132.312 3.946 1.265 5.468 2.774.868.86 1.525 1.887 2.202 2.891.72 1.066 1.494 2.082 2.48 2.914.348.292.625.514.891.677-.802.09-2.14.11-3.054-.614zm1-6.44a.306.306 0 01.415-.287.302.302 0 01.2.288.306.306 0 01-.31.307.303.303 0 01-.304-.308zm3.11 1.596c-.2.081-.399.151-.59.16a1.245 1.245 0 01-.798-.254c-.274-.23-.47-.358-.552-.758a1.73 1.73 0 01.016-.588c.07-.327-.008-.537-.239-.727-.187-.156-.426-.199-.688-.199a.559.559 0 01-.254-.078c-.11-.054-.2-.19-.114-.358.028-.054.16-.186.192-.21.356-.202.767-.136 1.146.016.352.144.618.408 1.001.782.391.451.462.576.685.914.176.265.336.537.445.848.067.195-.019.354-.25.452z"/>`,
+'Moonshot AI':`<path d="M1.052 16.916l9.539 2.552a21.007 21.007 0 00.06 2.033l5.956 1.593a11.997 11.997 0 01-5.586.865l-.18-.016-.044-.004-.084-.009-.094-.01a11.605 11.605 0 01-.157-.02l-.107-.014-.11-.016a11.962 11.962 0 01-.32-.051l-.042-.008-.075-.013-.107-.02-.07-.015-.093-.019-.075-.016-.095-.02-.097-.023-.094-.022-.068-.017-.088-.022-.09-.024-.095-.025-.082-.023-.109-.03-.062-.02-.084-.025-.093-.028-.105-.034-.058-.019-.08-.026-.09-.031-.066-.024a6.293 6.293 0 01-.044-.015l-.068-.025-.101-.037-.057-.022-.08-.03-.087-.035-.088-.035-.079-.032-.095-.04-.063-.028-.063-.027a5.655 5.655 0 01-.041-.018l-.066-.03-.103-.047-.052-.024-.096-.046-.062-.03-.084-.04-.086-.044-.093-.047-.052-.027-.103-.055-.057-.03-.058-.032a6.49 6.49 0 01-.046-.026l-.094-.053-.06-.034-.051-.03-.072-.041-.082-.05-.093-.056-.052-.032-.084-.053-.061-.039-.079-.05-.07-.047-.053-.035a7.785 7.785 0 01-.054-.036l-.044-.03-.044-.03a6.066 6.066 0 01-.04-.028l-.057-.04-.076-.054-.069-.05-.074-.054-.056-.042-.076-.057-.076-.059-.086-.067-.045-.035-.064-.052-.074-.06-.089-.073-.046-.039-.046-.039a7.516 7.516 0 01-.043-.037l-.045-.04-.061-.053-.07-.062-.068-.06-.062-.058-.067-.062-.053-.05-.088-.084a13.28 13.28 0 01-.099-.097l-.029-.028-.041-.042-.069-.07-.05-.051-.05-.053a6.457 6.457 0 01-.168-.179l-.08-.088-.062-.07-.071-.08-.042-.049-.053-.062-.058-.068-.046-.056a7.175 7.175 0 01-.027-.033l-.045-.055-.066-.082-.041-.052-.05-.064-.02-.025a11.99 11.99 0 01-1.44-2.402zm-1.02-5.794l11.353 3.037a20.468 20.468 0 00-.469 2.011l10.817 2.894a12.076 12.076 0 01-1.845 2.005L.657 15.923l-.016-.046-.035-.104a11.965 11.965 0 01-.05-.153l-.007-.023a11.896 11.896 0 01-.207-.741l-.03-.126-.018-.08-.021-.097-.018-.081-.018-.09-.017-.084-.018-.094c-.026-.141-.05-.283-.071-.426l-.017-.118-.011-.083-.013-.102a12.01 12.01 0 01-.019-.161l-.005-.047a12.12 12.12 0 01-.034-2.145zm1.593-5.15l11.948 3.196c-.368.605-.705 1.231-1.01 1.875l11.295 3.022c-.142.82-.368 1.612-.668 2.365l-11.55-3.09L.124 10.26l.015-.1.008-.049.01-.067.015-.087.018-.098c.026-.148.056-.295.088-.442l.028-.124.02-.085.024-.097c.022-.09.045-.18.07-.268l.028-.102.023-.083.03-.1.025-.082.03-.096.026-.082.031-.095a11.896 11.896 0 011.01-2.232zm4.442-4.4L17.352 4.59a20.77 20.77 0 00-1.688 1.721l7.823 2.093c.267.852.442 1.744.513 2.665L2.106 5.213l.045-.065.027-.04.04-.055.046-.065.055-.076.054-.072.064-.086.05-.065.057-.073.055-.07.06-.074.055-.069.065-.077.054-.066.066-.077.053-.06.072-.082.053-.06.067-.074.054-.058.073-.078.058-.06.063-.067.168-.17.1-.098.059-.056.076-.071a12.084 12.084 0 012.272-1.677zM12.017 0h.097l.082.001.069.001.054.002.068.002.046.001.076.003.047.002.06.003.054.002.087.005.105.007.144.011.088.007.044.004.077.008.082.008.047.005.102.012.05.006.108.014.081.01.042.006.065.01.207.032.07.012.065.011.14.026.092.018.11.022.046.01.075.016.041.01L14.7.3l.042.01.065.015.049.012.071.017.096.024.112.03.113.03.113.032.05.015.07.02.078.024.073.023.05.016.05.016.076.025.099.033.102.036.048.017.064.023.093.034.11.041.116.045.1.04.047.02.06.024.041.018.063.026.04.018.057.025.11.048.1.046.074.035.075.036.06.028.092.046.091.045.102.052.053.028.049.026.046.024.06.033.041.022.052.029.088.05.106.06.087.051.057.034.053.032.096.059.088.055.098.062.036.024.064.041.084.056.04.027.062.042.062.043.023.017c.054.037.108.075.161.114l.083.06.065.048.056.043.086.065.082.064.04.03.05.041.086.069.079.065.085.071c.712.6 1.353 1.283 1.909 2.031L7.222.994l.062-.027.065-.028.081-.034.086-.035c.113-.045.227-.09.341-.131l.096-.035.093-.033.084-.03.096-.031c.087-.03.176-.058.264-.085l.091-.027.086-.025.102-.03.085-.023.1-.026L9.04.37l.09-.023.091-.022.095-.022.09-.02.098-.021.091-.02.095-.018.092-.018.1-.018.091-.016.098-.017.092-.014.097-.015.092-.013.102-.013.091-.012.105-.012.09-.01.105-.01c.093-.01.186-.018.28-.024l.106-.008.09-.005.11-.006.093-.004.1-.004.097-.002.099-.002.197-.002z"/>`,
+'Z.ai':`<path d="M12.105 2L9.927 4.953H.653L2.83 2h9.276zM23.254 19.048L21.078 22h-9.242l2.174-2.952h9.244zM24 2L9.264 22H0L14.736 2H24z"/>`,
+'MiniMax':`<path d="M16.278 2c1.156 0 2.093.927 2.093 2.07v12.501a.74.74 0 00.744.709.74.74 0 00.743-.709V9.099a2.06 2.06 0 012.071-2.049A2.06 2.06 0 0124 9.1v6.561a.649.649 0 01-.652.645.649.649 0 01-.653-.645V9.1a.762.762 0 00-.766-.758.762.762 0 00-.766.758v7.472a2.037 2.037 0 01-2.048 2.026 2.037 2.037 0 01-2.048-2.026v-12.5a.785.785 0 00-.788-.753.785.785 0 00-.789.752l-.001 15.904A2.037 2.037 0 0113.441 22a2.037 2.037 0 01-2.048-2.026V18.04c0-.356.292-.645.652-.645.36 0 .652.289.652.645v1.934c0 .263.142.506.372.638.23.131.514.131.744 0a.734.734 0 00.372-.638V4.07c0-1.143.937-2.07 2.093-2.07zm-5.674 0c1.156 0 2.093.927 2.093 2.07v11.523a.648.648 0 01-.652.645.648.648 0 01-.652-.645V4.07a.785.785 0 00-.789-.78.785.785 0 00-.789.78v14.013a2.06 2.06 0 01-2.07 2.048 2.06 2.06 0 01-2.071-2.048V9.1a.762.762 0 00-.766-.758.762.762 0 00-.766.758v3.8a2.06 2.06 0 01-2.071 2.049A2.06 2.06 0 010 12.9v-1.378c0-.357.292-.646.652-.646.36 0 .653.29.653.646V12.9c0 .418.343.757.766.757s.766-.339.766-.757V9.099a2.06 2.06 0 012.07-2.048 2.06 2.06 0 012.071 2.048v8.984c0 .419.343.758.767.758.423 0 .766-.339.766-.758V4.07c0-1.143.937-2.07 2.093-2.07z"/>`,
+'StepFun':`<path d="M22.012 0h1.032v.927H24v.968h-.956V3.78h-1.032V1.896h-1.878v-.97h1.878V0zM2.6 12.371V1.87h.969v10.502h-.97zm10.423.66h10.95v.918h-6.208v9.579h-4.742V13.03zM5.629 3.333v12.356H0v4.51h10.386V8L20.859 8l-.003-4.668-15.227.001z"/>`,
+'Doubao':`<path d="M5.31 15.756c.172-3.75 1.883-5.999 2.549-6.739-3.26 2.058-5.425 5.658-6.358 8.308v1.12C1.501 21.513 4.226 24 7.59 24a6.59 6.59 0 002.2-.375c.353-.12.7-.248 1.039-.378.913-.899 1.65-1.91 2.243-2.992-4.877 2.431-7.974.072-7.763-4.5l.002.001z" fill="#B5B5B5"/><path d="M22.57 10.283c-1.212-.901-4.109-2.404-7.397-2.8.295 3.792.093 8.766-2.1 12.773a12.782 12.782 0 01-2.244 2.992c3.764-1.448 6.746-3.457 8.596-5.219 2.82-2.683 3.353-5.178 3.361-6.66a2.737 2.737 0 00-.216-1.084v-.002z" fill="#FFFFFF"/><path d="M14.303 1.867C12.955.7 11.248 0 9.39 0 7.532 0 5.883.677 4.545 1.807 2.791 3.29 1.627 5.557 1.5 8.125v9.201c.932-2.65 3.097-6.25 6.357-8.307.5-.318 1.025-.595 1.569-.829 1.883-.801 3.878-.932 5.746-.706-.222-2.83-.718-5.002-.87-5.617h.001z" fill="#A9AD6B"/><path d="M17.305 4.961a199.47 199.47 0 01-1.08-1.094c-.202-.213-.398-.419-.586-.622l-1.333-1.378c.151.615.648 2.786.869 5.617 3.288.395 6.185 1.898 7.396 2.8-1.306-1.275-3.487-5.323z" fill="#B5B5B5"/>`,
+'OpenAI':`<path d="M9.205 8.658v-2.26c0-.19.072-.333.238-.428l4.543-2.616c.619-.357 1.356-.523 2.117-.523 2.854 0 4.662 2.212 4.662 4.566 0 .167 0 .357-.024.547l-4.71-2.759a.797.797 0 00-.856 0l-5.97 3.473zm10.609 8.8V12.06c0-.333-.143-.57-.429-.737l-5.97-3.473 1.95-1.118a.433.433 0 01.476 0l4.543 2.617c1.309.76 2.189 2.378 2.189 3.948 0 1.808-1.07 3.473-2.76 4.163zM7.802 12.703l-1.95-1.142c-.167-.095-.239-.238-.239-.428V5.899c0-2.545 1.95-4.472 4.591-4.472 1 0 1.927.333 2.712.928L8.23 5.067c-.285.166-.428.404-.428.737v6.898zM12 15.128l-2.795-1.57v-3.33L12 8.658l2.795 1.57v3.33L12 15.128zm1.796 7.23c-1 0-1.927-.332-2.712-.927l4.686-2.712c.285-.166.428-.404.428-.737v-6.898l1.974 1.142c.167.095.238.238.238.428v5.233c0 2.545-1.974 4.472-4.614 4.472zm-5.637-5.303l-4.544-2.617c-1.308-.761-2.188-2.378-2.188-3.948A4.482 4.482 0 014.21 6.327v5.423c0 .333.143.571.428.738l5.947 3.449-1.95 1.118a.432.432 0 01-.476 0zm-.262 3.9c-2.688 0-4.662-2.021-4.662-4.519 0-.19.024-.38.047-.57l4.686 2.71c.286.167.571.167.856 0l5.97-3.448v2.26c0 .19-.07.333-.237.428l-4.543 2.616c-.619.357-1.356.523-2.117.523zm5.899 2.83a5.947 5.947 0 005.827-4.756C22.287 18.339 24 15.84 24 13.296c0-1.665-.713-3.282-1.998-4.448.119-.5.19-.999.19-1.498 0-3.401-2.759-5.947-5.946-5.947-.642 0-1.26.095-1.88.31A5.962 5.962 0 0010.205 0a5.947 5.947 0 00-5.827 4.757C1.713 5.447 0 7.945 0 10.49c0 1.666.713 3.283 1.998 4.448-.119.5-.19 1-.19 1.499 0 3.401 2.759 5.946 5.946 5.946.642 0 1.26-.095 1.88-.309a5.96 5.96 0 004.162 1.713z"/>`,
+'Anthropic':`<path d="M13.827 3.52h3.603L24 20h-3.603l-6.57-16.48zm-7.258 0h3.767L16.906 20h-3.674l-1.343-3.461H5.017l-1.344 3.46H0L6.57 3.522zm4.132 9.959L8.453 7.687 6.205 13.48H10.7z"/>`};
 const Q=[
   {t:'Headcount',k:'v',f:'people',u:'employees',cap:'Employees',
    h:'How many employees does DeepSeek have?',sp:'All staff, not only researchers',
    us:{n:'Anthropic',s:'30 Sep 2026',v:5300,l:'~5,300'},
    cn:{n:'DeepSeek',s:'Jun 2026, estimate',v:400,l:'~400'},
-   rel:r=>r>=1?`That’s 1/${sig(r)} of Anthropic’s.`:`That’s ${X(1/r)} Anthropic’s.`,
+   rel:r=>r>=1?`That’s 1/${num(r)} of Anthropic’s.`:`That’s ${X(1/r)} Anthropic’s.`,
    eq:'Same as Anthropic.',
    ans:'~400',line:'Anthropic’s is about 13× that.',
    note:'DeepSeek does not publish its headcount. Revelio Labs, a workforce-data company, estimates 396 employees in June 2026. That is in line with the 317 or more people named on DeepSeek’s April 2026 V4 technical report (<a href="https://news.caijingmobile.com/article/detail/568316" target="_blank" rel="noopener">Caijing</a>). It may be too high: the Financial Times reported about 160 employees in March 2025 (<a href="https://www.tomshardware.com/tech-industry/artificial-intelligence/deepseek-clearly-not-interested-in-scaling-up-160-person-team-focused-on-developing-new-models" target="_blank" rel="noopener">via Tom’s Hardware</a>), when Revelio’s estimate was 323. DeepSeek said in June 2026 that it planned to at least double its staff (<a href="https://news.bloomberglaw.com/artificial-intelligence/deepseek-plans-to-double-staff-across-all-departments-1" target="_blank" rel="noopener">Bloomberg</a>). Anthropic’s figure is “approximately 5,300 employees worldwide” on 30 September 2026, from its IPO prospectus; its headcount rose about 170% in the year before.',
    ds:[['Anthropic','<a href="https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm" target="_blank" rel="noopener">IPO prospectus</a> (SEC filing, Nov 2026)'],['DeepSeek','<a href="https://www.reveliolabs.com/companies/deepseek/employees" target="_blank" rel="noopener">Revelio Labs</a> estimate (396, June 2026)']]},
 
   {t:'Compute',k:'r',f:'b300',cap:'Compute, in Nvidia B300-chip equivalents',ad:50,
-   h:'OpenAI has how many times DeepSeek’s compute?',sp:'Projected compute access at end-2026, Center for Technology & Statecraft',
+   h:'How does DeepSeek’s compute compare with OpenAI’s?',sp:'Projected compute access at end-2026, Center for Technology & Statecraft',
    us:{n:'OpenAI',s:'end-2026 projection',v:1.8e6,l:'1.8M'},
    cn:{n:'DeepSeek',s:'end-2026 projection',v:35e3,l:'35k'},
-   rel:r=>r>=1?`DeepSeek: 1/${sig(r)} of OpenAI’s.`:`DeepSeek: ${X(1/r)} OpenAI’s.`,
-   eq:'Same compute as OpenAI.',
-   ans:'~50×',line:'1.8M vs. 35k B300 equivalents.',
+   rel:r=>r>=1?`1/${num(r)} of OpenAI’s`:`${X(1/r)} OpenAI’s`,
+   eq:'the same as OpenAI’s',
+   ans:'~1/50 of OpenAI’s',line:'OpenAI has 1.8M B300 equivalents and DeepSeek has 35k.',
    note:'A B300 equivalent counts compute as the number of Nvidia B300 chips that would provide it. The study’s 80% intervals are 1.4M–2.4M for OpenAI and 20k–64k for DeepSeek. This pair is far wider than average: comparing the five leading AI teams in each country, the study puts the US lead at about 10 times.',
    ds:[['OpenAI','<a href="https://techstatecraft.org/compute/" target="_blank" rel="noopener">Center for Technology &amp; Statecraft</a> (Dec 2026), Table D1'],['DeepSeek','same study, Table C1']]},
 
@@ -169,7 +242,7 @@ const Q=[
    h:'How much does Z.ai spend per employee a year?',sp:'Salary, benefits and stock pay, as a cost to the company',
    us:{n:'Anthropic',s:'year to Sep 2026',v:3624398,l:'$3.62M'},
    cn:{n:'Z.ai',s:'year to Jun 2026',v:195085,l:'$195k'},
-   rel:r=>r>=1?`That’s 1/${sig(r)} of Anthropic’s.`:`That’s ${X(1/r)} Anthropic’s.`,
+   rel:r=>r>=1?`That’s 1/${num(r)} of Anthropic’s.`:`That’s ${X(1/r)} Anthropic’s.`,
    eq:'Same as Anthropic.',
    ans:'~$195k',line:'Anthropic’s is about 19× that.',
    note:'Both figures are the employer’s total staff cost per employee over 12 months, from company filings, with stock grants at their accounting cost (not take-home pay). Anthropic’s includes about $7.5 billion of stock grants whose cost it could book only when it went public; without them it is $1.56 million, about 8 times Z.ai’s. Z.ai reports under rules that generally spread such costs over time, so including them is probably the closer comparison; Anthropic’s figure is slightly understated because a small part of that cost is left out. Z.ai’s is converted at market exchange rates, with no purchasing-power adjustment. Both include non-research staff.',
@@ -179,42 +252,60 @@ const Q=[
    h:'What was Moonshot AI’s annualized revenue in August?',sp:'Recent revenue scaled up to a year. Moonshot AI makes Kimi.',
    us:{n:'OpenAI',s:'early Oct 2026',v:50e9,l:'$50B'},
    cn:{n:'Moonshot AI',s:'Aug 2026',v:1e9,l:'$1B'},
-   rel:r=>r>=1?`That’s 1/${sig(r)} of OpenAI’s.`:`That’s ${X(1/r)} OpenAI’s.`,
+   rel:r=>r>=1?`That’s 1/${num(r)} of OpenAI’s.`:`That’s ${X(1/r)} OpenAI’s.`,
    eq:'Same as OpenAI.',
    ans:'~$1B',line:'OpenAI’s is about 50× that.',
    note:'Both are run rates: recent revenue scaled up to a year, which each firm defines its own way. Both figures come from anonymous sources. Moonshot’s was growing fast (up from $300 million in June). On a basis closer to Anthropic’s, OpenAI’s figure was reportedly nearer $70 billion (Reuters, late September).',
    ds:[['OpenAI','Financial Times via <a href="https://news.bgov.com/artificial-intelligence/openais-annualized-revenue-nears-50-billion-ft-says" target="_blank" rel="noopener">Bloomberg</a> (Oct 2026); anonymous sources'],['Moonshot AI','<a href="https://www.bloomberg.com/news/articles/2026-09-11/china-ai-star-moonshot-eyes-2-billion-annualized-sales-in-2026" target="_blank" rel="noopener">Bloomberg</a> (Sep 2026); anonymous sources']]},
 
   {t:'Funding',k:'r',f:'usd',cap:'Capital raised from investors',
-   h:'Anthropic raised how many times Z.ai’s funding?',sp:'New money received from share sales, including IPOs, and convertible debt',
+   h:'How does Z.ai’s funding compare with Anthropic’s?',sp:'New money received from share sales, including IPOs, and convertible debt',
    us:{n:'Anthropic',s:'to Nov 2026',v:258.678e9,l:'$259B'},
    cn:{n:'Z.ai',s:'to Sep 2026',v:10.858e9,l:'$10.9B+'},
-   rel:r=>r>=1?`Z.ai: 1/${sig(r)} of Anthropic’s total.`:`Z.ai: ${X(1/r)} Anthropic’s total.`,
-   eq:'Same as Anthropic.',
-   ans:'~24×',line:'$259B vs. at least $10.9B.',
+   rel:r=>r>=1?`1/${num(r)} of Anthropic’s`:`${X(1/r)} Anthropic’s`,
+   eq:'the same as Anthropic’s',
+   ans:'~1/24 of Anthropic’s',line:'Anthropic raised $259B and Z.ai at least $10.9B.',
    note:'Anthropic’s total is $141.1 billion raised before its November 2026 IPO, $91.6 billion from the IPO and a $26 billion share sale to chip and cloud suppliers alongside it. Z.ai’s is over RMB 8.36 billion from eight pre-IPO rounds (converted at the 2025 average rate), HK$5.0 billion from its January 2026 IPO, HK$47.1 billion from two later share sales and a $3 billion convertible bond (debt that can turn into shares). Counting about $67 billion of conditional convertible-note commitments Anthropic has not yet drawn would widen the gap to about 30 times; Z.ai’s total is a lower bound, which narrows it slightly.',
    ds:[['Anthropic','<a href="https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm" target="_blank" rel="noopener">IPO prospectus</a> and <a href="https://www.sec.gov/Archives/edgar/data/2130357/000162828026075973/ant-20261119.htm" target="_blank" rel="noopener">Form 8-K</a> (SEC filings, Nov 2026)'],['Z.ai','Hong Kong filings: <a href="https://www1.hkexnews.hk/listedco/listconews/sehk/2025/1230/2025123000017.pdf" target="_blank" rel="noopener">prospectus</a>, <a href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0107/2026010701798.pdf" target="_blank" rel="noopener">IPO</a>, <a href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0709/2026070900035.pdf" target="_blank" rel="noopener">July</a> and <a href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0913/2026091300025.pdf" target="_blank" rel="noopener">Sep</a> share sales']]}
 ];
 
 const $=id=>document.getElementById(id);
 const sig=x=>+x.toPrecision(2);
-const X=r=>sig(r)+'×';
-const num=v=>sig(v).toLocaleString('en-US');
-const F={
-  people:{s:num,l:num},
-  usd:{s:v=>{v=sig(v);return v>=1e9?'$'+sig(v/1e9)+'B':v>=1e6?'$'+sig(v/1e6)+'M':v>=1e3?'$'+sig(v/1e3)+'k':'$'+v},
-       l:v=>{v=sig(v);return v>=1e9?'$'+sig(v/1e9)+' billion':v>=1e6?'$'+sig(v/1e6)+' million':'$'+v.toLocaleString('en-US')}},
-  b300:{s:v=>{v=sig(v);return v>=1e6?sig(v/1e6)+'M':v>=1e3?sig(v/1e3)+'k':num(v)}}
-};
-// Guesses span three powers of ten: 1× to 1,000× for ratio questions; for value questions, up to the next power of ten above the US figure.
-const range=q=>{if(q.k==='r')return[1,1000];const hi=Math.pow(10,Math.ceil(Math.log10(q.us.v)));return[hi/1000,hi]};
-const ratio=(q,x)=>q.k==='r'?x:q.us.v/x;
-// Length of the guess bar as a share of the US bar, and back again.
-const share=(q,x)=>1/ratio(q,x);
+const isInt=v=>Math.abs(v-Math.round(v))<1e-6&&v<1e7;
+// Dragging moves in two-digit steps, but a typed number is shown as typed: 1/125 stays 1/125.
+const num=v=>(isInt(v)?Math.round(v):sig(v)).toLocaleString('en-US');
+const X=r=>num(r)+'×';
+const usd=v=>{const u=v>=1e9?[1e9,'B']:v>=1e6?[1e6,'M']:v>=1e3?[1e3,'k']:[1,''];return '$'+(+(v/u[0]).toPrecision(3))+u[1]};
+const F={people:num,usd,b300:v=>v>=1e6?sig(v/1e6)+'M':v>=1e3?sig(v/1e3)+'k':num(v)};
+// How the guess reads in the number box and beside the bar.
+const label=(q,x)=>{const r=ratio(q,x);return q.k==='v'?F[q.f](x):isInt(r)&&Math.round(r)===1?'1':r>1?'1/'+num(r):X(1/r)};
+
+const ratio=(q,x)=>q.k==='r'?x:q.us.v/x;            // US figure divided by the guess
+const share=(q,x)=>1/ratio(q,x);                    // guess as a share of the US figure
 const fromShare=(q,s)=>q.k==='r'?1/s:q.us.v*s;
+// Dragging covers 1/1,000 to 10 times the US figure. Typing allows smaller guesses too.
+const DRAG=[1/1000,10],TYPE=[1/1e5,10];
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const TPL=$('stage').innerHTML;
 let i=0,x=1,moved=false,res=[];
+
+// Reads what was typed as a share of the US figure, or returns null. Accepts 1/100, 1%, 0.01, 1.5x,
+// and on questions about a number also 5,300, 200k, $1.5M or 2 billion.
+// A fraction or percentage always means "of the US figure", since nobody has 1/100 employees.
+function read(q,text){
+  let t=text.normalize('NFKC').toLowerCase().replace(/[⁄∕÷:]/g,'/').replace(/×/g,'x').replace(/[$\s]/g,'').replace(/^0,/,'0.').replace(/,(?=\d{3}(?!\d))/g,'').replace(/(of.*|employees|people|ayear|peryear)$/,'');
+  const N='(\\d+\\.?\\d*|\\.\\d+)';let m;
+  if(m=t.match(new RegExp(`^${N}/${N}$`)))return +m[2]?+m[1]/+m[2]:null;
+  if(m=t.match(new RegExp(`^${N}(%|percent)$`)))return +m[1]/100;
+  if(m=t.match(new RegExp(`^${N}(x|times)$`)))return +m[1];
+  if(m=t.match(new RegExp(`^${N}(k|thousand|m|mn|million|b|bn|billion|t|trillion)?$`))){
+    if(q.k==='r')return m[2]?null:+m[1];
+    return +m[1]*(m[2]?{k:1e3,t:1e12,m:1e6,b:1e9}[m[2].startsWith('th')?'k':m[2][0]]:1)/q.us.v;
+  }
+  return null;
+}
+// On dollar questions the floor is higher, so that "195" typed for $195k gets a question instead of a zero.
+const floor=q=>q.k==='v'&&q.f==='usd'?1/5000:TYPE[0];
+const fits=(q,s)=>s!==null&&s>=floor(q)*.999999&&s<=TYPE[1]*1.000001;
 
 // Anonymous results go to a Google Form whose responses fill a Sheet. Nothing is sent while action is empty.
 // entries, in the form's question order: play ID, score, the five guesses (as set on the bar), where they work.
@@ -230,40 +321,54 @@ function send(tot){
   fetch(FORM.action,{method:'POST',mode:'no-cors',body:d,keepalive:true}).catch(()=>{});
 }
 
-const row=(c,n,s,v)=>`<div class="row ${c}"><div class="nm">${n}${s?`<small>${s}</small>`:''}</div><div class="trk"><div class="bar ${c}"></div>${c==='cn'?'<span class="q">?</span>':''}${c==='gs'?'<div class="drag" id="guess" role="slider" tabindex="0" aria-label="Your guess" aria-valuemin="0"></div>':''}</div><div class="val">${v}</div></div>`;
+const logo=n=>paths[n]?`<svg class="mark" viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd" aria-hidden="true">${paths[n]}</svg>`:'';
+const row=(c,n,s,v)=>`<div class="row ${c}"><div class="nm">${logo(n)}<span>${n}${s?`<small>${s}</small>`:''}</span></div><div class="trk"><div class="bar ${c}"></div>${c==='cn'?'<span class="q">?</span>':''}${c==='gs'?'<div class="drag" id="guess" role="slider" tabindex="0" aria-label="Your guess" aria-valuemin="0" aria-valuemax="1000"></div>':''}</div><div class="val">${v}</div></div>`;
 const bar=(c,w)=>{const b=document.querySelector(`.bar.${c}`);if(b)b.style.width=w+'%'};
 const val=(c,t)=>{document.querySelector(`.row.${c} .val`).textContent=t};
 
+function screen(name){
+  for(const id of ['welcome','stage','results'])$(id).hidden=id!==name;
+  $('edition').hidden=name==='stage';$('count').hidden=$('progress').hidden=name!=='stage';
+  scrollTo(0,0);
+}
+function start(){i=0;res=[];screen('stage');show()}
+$('start').onclick=start;
+$('home').onclick=e=>{e.preventDefault();screen('welcome')};
+
 function show(){
-  const q=Q[i],[lo,hi]=range(q);
+  const q=Q[i];
+  $('count').textContent=`${i+1} of ${Q.length}`;
+  $('progress').innerHTML=Q.map((_,k)=>`<i${k<=i?' class="on"':''}></i>`).join('');
   $('qt').textContent=q.h;
-  $('sp').textContent=`Question ${i+1} of ${Q.length} · ${q.sp}`;
+  $('sp').textContent=q.sp;
   $('cap').textContent=q.cap+'.';
-  const c=$('chart');
-  c.className='chart pre';
-  c.innerHTML=row('us',q.us.n,q.us.s,q.k==='v'?q.us.l:'')+row('cn',q.cn.n,q.cn.s,'?')+row('gs','Your guess','','');
-  $('panel').innerHTML=`<p id="say"></p><button class="go" id="lock">Submit</button>`;
+  $('chart').className='chart pre';
+  // Not a number field: browsers reject "/" there, and phone number pads do not have the key.
+  $('chart').innerHTML=row('us',q.us.n,q.us.s,q.k==='v'?q.us.l:'')+row('cn',q.cn.n,q.cn.s,'?')+row('gs','Your guess','','<input id="num" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" aria-label="Type your guess" aria-describedby="say">');
+  $('panel').innerHTML='<p id="say" aria-live="polite"></p><button class="button go" id="lock">Submit <span aria-hidden="true">→</span></button>';
   x=q.k==='r'?1:q.us.v;
   moved=false;
-  $('guess').setAttribute('aria-valuemax',q.k==='r'?100:Math.round(100*hi/q.us.v));
   drag();
-  $('lock').onclick=reveal;
+  type();
+  $('lock').onclick=submit;
   upd();
+  $('qt').focus({preventScroll:true});
 }
 
-function guess(v){
-  const [lo,hi]=range(Q[i]);
-  x=sig(Math.min(hi,Math.max(lo,v)));
+function guess(s){
+  const q=Q[i];
+  x=sig(fromShare(q,Math.min(DRAG[1],Math.max(DRAG[0],s))));
+  if(q.f==='people')x=Math.max(1,Math.round(x));
   moved=true;
   upd();
 }
 
 // Dragging sets the bar's length directly. A grab near the end moves it from where it is; a press elsewhere jumps there.
-// Past the right edge a value guess keeps growing and the US bar shrinks to fit.
+// Past the right edge the guess keeps growing and the US bar shrinks to fit.
 function drag(){
   const d=$('guess'),t=d.parentNode;
   let off=null,was;
-  const go=e=>{const b=t.getBoundingClientRect();guess(fromShare(Q[i],Math.max(1e-9,(e.clientX-b.left+off)/b.width)))};
+  const go=e=>{const b=t.getBoundingClientRect();guess((e.clientX-b.left+off)/b.width)};
   d.onpointerdown=e=>{
     if(e.button)return;
     const b=t.getBoundingClientRect(),s=share(Q[i],x),p=e.clientX-b.left;
@@ -277,36 +382,56 @@ function drag(){
   // On phones a vertical swipe that starts on the bar scrolls the page, so put the guess back.
   d.onpointercancel=()=>{if(off!==null){off=null;[x,moved]=was;upd()}};
   d.onkeydown=e=>{
-    const q=Q[i],[lo,hi]=range(q),r=q.k==='r';
-    if(e.key==='Enter')return reveal();
-    if(e.key==='Home'||e.key==='End'){e.preventDefault();return guess((e.key==='Home')===r?hi:lo)}
+    const q=Q[i];
+    if(e.key==='Enter')return submit();
+    if(e.key==='Home'||e.key==='End'){e.preventDefault();return guess(DRAG[e.key==='Home'?0:1])}
     const n={ArrowRight:1,ArrowUp:1,ArrowLeft:-1,ArrowDown:-1,PageUp:10,PageDown:-10}[e.key];
     if(!n)return;
     e.preventDefault();
     // Each step is the next value that shows a different number.
-    const f=(n>0)===r?1/1.02:1.02;
+    const f=(n>0)===(q.k==='r')?1/1.02:1.02;
     let v=x;
     for(let k=0;k<Math.abs(n);k++){let w=v;do w*=f;while(sig(w)===sig(v));v=sig(w)}
-    guess(v);
+    guess(share(q,v));
   };
 }
 
-function upd(){
+// The bar follows as you type; an unfinished entry such as "1/" is ignored until you submit or leave the box.
+function type(){
+  const n=$('num');
+  n.onfocus=()=>n.select();
+  n.oninput=()=>{n.removeAttribute('aria-invalid');const s=read(Q[i],n.value);if(fits(Q[i],s)){x=fromShare(Q[i],s);moved=true;upd(true)}};
+  n.onchange=()=>check();
+  n.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();submit()}};
+}
+function check(){
+  const q=Q[i],n=$('num'),s=read(q,n.value);
+  if(fits(q,s))return true;
+  n.setAttribute('aria-invalid','true');
+  $('say').textContent=s===null||s<=0?`Please type a number${q.f==='usd'&&q.k==='v'?' such as $20k, $20M or $20B':''} or a fraction such as 1/2.`
+    :s>TYPE[1]?`That is more than 10 times ${q.us.n}’s. Please type a smaller guess.`
+    :q.k==='v'&&q.f==='usd'?'That is very small. Did you mean to add k, M or B?':'That is very small. Please type a larger guess.';
+  return false;
+}
+function submit(){if(check())reveal();else $('num').focus()}
+
+function upd(typing){
   const q=Q[i],r=ratio(q,x),S=Math.max(1,1/r);
   bar('us',100/S);
   bar('gs',100/(r*S));
-  const out=q.k==='r'?X(x):F[q.f].s(x)+' '+q.u,rel=Math.abs(Math.log(r))<0.04?q.eq:q.rel(r);
-  $('say').innerHTML=moved?`Your guess: <b>${out}</b>. ${rel}`:'Drag the dashed bar to make your guess.';
-  val('gs',q.k==='v'?F[q.f].s(x):sig(r)===1?'Equal':r>1?'1/'+sig(r):X(1/r));
-  $('guess').setAttribute('aria-valuenow',sig(100/r));
-  $('guess').setAttribute('aria-valuetext',`${out}. ${rel}`);
+  const same=Math.abs(Math.log(r))<.005,rel=same?q.eq:q.rel(r);
+  $('say').innerHTML=!moved?`Drag the bar, or type a number or a fraction such as 1/2.`
+    :q.k==='r'?`Your guess: <b>${rel}</b>`:`Your guess: <b>${label(q,x)} ${q.u}</b>. ${rel}`;
+  if(!typing){$('num').value=label(q,x);$('num').removeAttribute('aria-invalid')}
+  $('guess').setAttribute('aria-valuenow',+(100/r).toPrecision(3));
+  $('guess').setAttribute('aria-valuetext',q.k==='r'?rel:`${label(q,x)} ${q.u}. ${rel}`);
 }
 
 function reveal(){
   const q=Q[i],ra=q.us.v/q.cn.v,rg=ratio(q,x);
   const e=Math.abs(Math.log10(rg/ra)),pts=Math.round(100*Math.max(0,1-e)),f=Math.pow(10,e);
-  const verdict=f<1.25?'Spot on':`Your gap: ${X(f)} too ${rg<ra?'small':'large'}`;
-  res.push({t:q.rt||q.t,rg,ra,ad:q.ad||ra,pts,g:x});
+  const verdict=f<1.25?'Spot on':`Your gap: ${sig(f).toLocaleString('en-US')}× too ${rg<ra?'small':'large'}`;
+  res.push({t:q.t,rg,ra,ad:q.ad||ra,pts,g:x});
   const S=Math.max(1,1/rg);
   $('guess').remove();
   $('chart').className='chart';
@@ -314,55 +439,60 @@ function reveal(){
   $('cap').innerHTML=q.cap+'. Sources: '+q.ds.map(([f,h])=>`${f}, ${h}`).join('. ')+'.';
   bar('us',100/S);bar('gs',100/(rg*S));
   val('us',q.us.l);val('cn',q.cn.l);
-  val('gs',q.k==='v'?F[q.f].s(x):'≈'+F[q.f].s(q.us.v/rg));
+  val('gs',q.k==='v'?label(q,x):'≈'+F[q.f](sig(q.us.v/rg)));
   const w=100/(ra*S);
   const cb=document.querySelector('.bar.cn'),grow=()=>{cb.style.width=w+'%'};
   reduce?grow():requestAnimationFrame(()=>requestAnimationFrame(grow));
-  $('panel').innerHTML=`<p><b>Answer: ${q.ans}.</b> ${q.line}</p>
-    <p>${verdict}. You get ${pts} of 100 points.</p>
+  $('panel').innerHTML=`<div class="feedback"><p><b>Answer: ${q.ans}.</b> ${q.line}</p>
+    <p>${verdict}. You get ${pts} of 100 points.</p></div>
     <details class="more"><summary>Notes</summary><p class="small">${q.note}</p></details>
-    <button class="go" id="next">${i<Q.length-1?'Next question':'See your results'}</button>`;
-  $('next').onclick=()=>{i++;i<Q.length?show():results();top()};
+    <button class="button go" id="next">${i<Q.length-1?'Next question':'See your results'} <span aria-hidden="true">→</span></button>`;
+  $('next').onclick=()=>{i++;if(i<Q.length){show();scrollTo(0,0)}else results()};
   $('next').focus({preventScroll:true});
   // If the chart has scrolled off the top (phones), bring the question and chart back into view.
   if($('chart').getBoundingClientRect().top<0)$('qt').scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});
 }
 
+const RANKS=[[100,'China AI Oracle','A perfect score. You have an extraordinary read on the numbers.'],[90,'Industry Insider','Someone’s been closely following China’s AI scene.'],[80,'Compute Detective','You know where to look beyond the headlines.'],[65,'China Watcher','You have a solid read on the landscape.'],[50,'Benchmark Enjoyer','You follow the numbers, even when the gaps get tricky.'],[35,'AI Tourist','You’re exploring the landscape. The next trip will be easier.'],[20,'Average Normie','The headlines are familiar. The scale is more surprising.'],[0,'Touching Grass','There is a whole world beyond AI news.']];
+
 function results(){
-  const tot=res.reduce((a,o)=>a+o.pts,0);
+  const tot=res.reduce((a,o)=>a+o.pts,0),pct=Math.round(100*tot/(res.length*100));
+  const [,title,line]=RANKS.find(r=>tot/res.length>=r[0]);
   const b=Math.exp(res.reduce((a,o)=>a+Math.log(o.rg/o.ra),0)/res.length);
-  const bias=b<0.8?`On average, your guessed gaps were about ${X(1/b)} too small.`
-            :b>1.25?`On average, your guessed gaps were about ${X(b)} too large.`
+  const bias=b<0.8?`On average, your guessed gaps were about ${sig(1/b).toLocaleString('en-US')}× too small.`
+            :b>1.25?`On average, your guessed gaps were about ${sig(b).toLocaleString('en-US')}× too large.`
             :'On average, your guesses were close.';
-  // Axis starts at Equal; it extends left only if a guess put the Chinese firm above the US one (possible on value questions).
-  const AL=res.some(o=>o.rg<1)?0.3:1,AH=1000;
+  // The axis runs from Equal to 1,000×, and stretches only if a guess falls outside that.
+  const lo=Math.min(...res.map(o=>o.rg)),hi=Math.max(...res.map(o=>o.rg));
+  const AL=lo<1?.1:1,AH=hi>1000?1e5:1000;
   const L=Math.log(AL),H=Math.log(AH),pos=r=>(Math.log(Math.min(AH,Math.max(AL,r)))-L)/(H-L)*100;
-  const T=[1,3,10,30,100,300,1000];
+  const T=(AL<1||AH>1000?[.1,1,10,100,1000,1e4,1e5]:[1,3,10,30,100,300,1000]).filter(t=>t>=AL&&t<=AH);
   // Share text: Cheryl's wording (2026-12-21), with her "xxx" filled in by the percentage score, then the link.
-  const pct=Math.round(100*tot/(res.length*100));
-  const msg=`Here is a game on 'How big are China’s AI startups?'\n\nI scored ${pct}%. You should try it out!\n${location.origin+location.pathname}`;
+  const msg=`Here is a game on 'How big are Chinese AI companies?'\n\nI scored ${pct}%. You should try it out!\n${location.origin+location.pathname}`;
   const xurl='https://x.com/intent/tweet?text='+encodeURIComponent(msg);
   const ticks=T.map(t=>`<i class="tick${t===1?' par':''}" style="left:${pos(t)}%"></i>`).join('');
-  $('stage').innerHTML=`<h2>You scored ${tot}/${res.length*100} (${pct}%)</h2>
-    <p class="spec">${bias}</p>
-    <div class="dots">${res.map(o=>`<div class="drow"><div class="nm">${o.t}<small>You ${X(o.rg)} · answer ${X(o.ad)}</small></div>
+  $('results').innerHTML=`<div class="rank"><h2 id="rank" tabindex="-1">${title}</h2>
+    <div class="score"><b>${pct}%</b><span>${tot} of ${res.length*100} points</span></div><p>${line}</p>
+    <div class="acts"><a class="button" id="tw" href="${xurl}" target="_blank" rel="noopener">Share on X</a><button class="button second" id="copy">Copy result</button><button class="textbtn" id="again">Play again</button></div></div>
+    <h3 class="review">Your guesses, compared</h3><p class="small spec">${bias}</p>
+    <div class="dots">${res.map(o=>`<div class="drow"><div class="nm">${o.t}<small>You ${o.rg<1?num(+o.rg.toPrecision(2)):X(o.rg).replace(/^1×$/,'equal')}${o.rg<1?'×':''} · answer ${sig(o.ad)}×</small></div>
       <div class="axis">${ticks}<i class="seg" style="left:${Math.min(pos(o.rg),pos(o.ra))}%;width:${Math.abs(pos(o.rg)-pos(o.ra))}%"></i><i class="m a" style="left:${pos(o.ra)}%"></i><i class="m g" style="left:${pos(o.rg)}%"></i></div>
       <div class="pt">${o.pts}</div></div>`).join('')}
-      <div class="drow axl"><div></div><div class="axis">${T.map(t=>`<span${String(t)[0]==='3'?' class="o"':''} style="left:${pos(t)}%">${t===1?'Equal':t.toLocaleString('en-US')+'×'}</span>`).join('')}</div><div></div></div>
+      <div class="drow axl"><div></div><div class="axis">${T.map(t=>`<span${String(t)[0]==='3'||t===100&&T.length>5&&T[1]!==3?' class="o"':''} style="left:${pos(t)}%">${t===1?'Equal':t.toLocaleString('en-US')+'×'}</span>`).join('')}</div><div></div></div>
     </div>
     <p class="small cap">How many times larger the US figure is, on a log scale, with points out of 100 on the right.<span class="lg"><span class="k a"></span>Answer</span><span class="lg"><span class="k g"></span>Your guess</span></p>
     ${FORM.action?`<div class="who"><p class="small" id="wlab">Optional and anonymous: where do you work?</p>
       <div class="opts" role="group" aria-labelledby="wlab">${SECTORS.map(s=>`<button class="opt" aria-pressed="false">${s}</button>`).join('')}</div>
-      <p class="small thx" id="thx" aria-live="polite"></p></div>`:''}
-    <div class="acts"><a class="btn" id="tw" href="${xurl}" target="_blank" rel="noopener">Share on X</a><button class="txt" id="copy">Copy result</button><button class="txt" id="again">Play again</button></div>`;
-  $('again').onclick=()=>{i=0;res=[];$('stage').innerHTML=TPL;show();top()};
+      <p class="small" id="thx" aria-live="polite"></p></div>`:''}`;
+  $('again').onclick=start;
   $('copy').onclick=()=>copy(msg);
   document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
     document.querySelectorAll('.opt').forEach(o=>o.setAttribute('aria-pressed',o===b));
     sector=b.textContent;send(tot);$('thx').textContent='Thanks.';
   });
   play++;sector='';send(tot);
-  $('tw').focus({preventScroll:true});
+  screen('results');
+  $('rank').focus({preventScroll:true});
 }
 
 function copy(t){
@@ -372,12 +502,44 @@ function copy(t){
   navigator.clipboard?navigator.clipboard.writeText(t).then(done,old):old();
 }
 
-function top(){
-  const s=$('stage');
-  if(s.getBoundingClientRect().top<0)s.scrollIntoView({behavior:reduce?'auto':'smooth'});
-}
-
-show();
+// Front-page collage by Zilan Qian, in the page's five colors.
+const artMark=(n,x,y,size,color='#FFFFFF')=>`<g transform="translate(${x} ${y}) scale(${size/24})" fill="${color}" fill-rule="evenodd">${paths[n]}</g>`;
+$('collage').innerHTML=`<svg viewBox="0 0 960 320" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+<defs>
+ <clipPath id="poster"><rect width="960" height="320"/></clipPath>
+ <clipPath id="whaleCrop"><path d="M104 0H394V146H324V194H104Z"/></clipPath>
+ <clipPath id="zCrop"><path d="M0 148H224V320H0Z"/></clipPath>
+ <clipPath id="moonCrop"><path d="M536 0H757V166H536Z"/></clipPath>
+ <clipPath id="miniCrop"><path d="M222 152H466V320H222Z"/></clipPath>
+ <clipPath id="stepCrop"><path d="M458 162H730V320H458Z"/></clipPath>
+ <clipPath id="douCrop"><path d="M732 85H960V320H732Z"/></clipPath>
+ <pattern id="slashes" width="22" height="22" patternUnits="userSpaceOnUse" patternTransform="rotate(40)"><rect width="6" height="22" fill="#FFFFFF"/></pattern>
+</defs>
+<g clip-path="url(#poster)">
+ <rect width="960" height="320" fill="#101010"/>
+ <path d="M0 0H104L0 104Z M104 0H394V146H324V194H104Z M394 0H526A132 132 0 0 0 394 132Z" fill="#A9AD6B"/>
+ <path d="M0 105H104V194H0Z M394 0H457A63 63 0 0 1 394 63Z" fill="#FFFFFF"/>
+ <g fill="none" stroke="#101010" stroke-width="10"><circle cx="0" cy="194" r="79"/><circle cx="0" cy="194" r="55"/><circle cx="0" cy="194" r="31"/></g>
+ <g clip-path="url(#whaleCrop)">${artMark('DeepSeek',104,-27,251)}</g>
+ <path d="M325 99H430V159H325Z" fill="url(#slashes)"/>
+ <path d="M430 98A82 82 0 0 1 430 262V180A82 82 0 0 0 512 98Z" fill="#A9AD6B"/>
+ <path d="M466 0H536V70H466Z" fill="#FFFFFF"/><path d="M466 70V0H536Z" fill="#101010"/>
+ <g clip-path="url(#moonCrop)">${artMark('Moonshot AI',548,-18,201)}</g>
+ <path d="M757 0H805V85H757Z" fill="#FFFFFF"/><path d="M805 0H960V85H805Z" fill="url(#slashes)"/>
+ <path d="M960 85H880A80 80 0 0 1 960 5Z" fill="#A9AD6B"/>
+ <path d="M0 194H62V320H0Z" fill="#A9AD6B"/><path d="M0 194H62V255H0Z" fill="#FFFFFF"/>
+ <g clip-path="url(#zCrop)">${artMark('Z.ai',27,145,184)}</g>
+ <g clip-path="url(#miniCrop)">${artMark('MiniMax',227,141,209,'#B5B5B5')}</g>
+ <path d="M222 320A57 57 0 0 1 336 320Z" fill="#A9AD6B"/>
+ <path d="M279 263A57 57 0 0 1 336 320H279Z" fill="#FFFFFF"/>
+ <path d="M414 320A46 46 0 0 1 506 320Z" fill="#A9AD6B"/><path d="M460 274A46 46 0 0 1 506 320H460Z" fill="#FFFFFF"/>
+ <g clip-path="url(#stepCrop)">${artMark('StepFun',482,139,196,'#A9AD6B')}</g>
+ <path d="M712 95H732V166H712Z" fill="#A9AD6B"/>
+ <g clip-path="url(#douCrop)">${artMark('Doubao',741,85,202)}</g>
+ <path d="M732 288H820V320H732Z" fill="url(#slashes)"/>
+ <g fill="none" stroke="#FFFFFF" stroke-width="9"><circle cx="960" cy="320" r="35"/><circle cx="960" cy="320" r="61"/><circle cx="960" cy="320" r="87"/></g>
+ <path d="M960 85H926V124H960Z" fill="#A9AD6B"/>
+</g></svg>`;
 }
 </script>
 </body>
