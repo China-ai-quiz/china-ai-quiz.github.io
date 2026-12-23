@@ -14,7 +14,8 @@ Open https://cherylwu3.github.io/rsi-quiz-china/. The page is published from thi
 To guess, drag the bar or type in the box beside it. The box takes numbers (5,300 or $200k), fractions (1/100),
 percentages (1%) and decimals. A fraction or percentage always means a share of the US company's figure.
 
-An exact guess earns 100 points, a guess about 3 times too high or too low earns 50, and one 10 times off earns 0.
+An exact guess earns 100 points. A guess 2 times too high or too low earns 80, 3 times 70, 5 times 50, and 10 times or
+more 0.
 
 ## Answers and sources
 
