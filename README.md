@@ -4,15 +4,12 @@ A five-question guessing quiz by Cheryl Wu and Zilan Qian. For each question you
 AI company (DeepSeek, Z.ai or Moonshot AI) compares with OpenAI or Anthropic. The quiz then shows the answer, its
 sources and your score.
 
-This is a draft and is not linked from Cheryl's website yet.
+This is a draft. The page is not linked from anywhere and asks search engines not to list it.
 
 ## Play it
 
-Download `index.html` and open it in a browser. Everything is in that one file, so there is nothing to install.
-(The menu and the share buttons only work properly on the web copy.)
-
-There is also an unlisted web copy at https://cherylwu3.github.io/drafts/china-ai-quiz.html, which may be slightly behind
-this repository.
+Open https://cherylwu3.github.io/rsi-quiz-china/. Anyone with the link can play. The page is published from this
+repository, so a change pushed to `main` appears there after a minute or two.
 
 An exact guess earns 100 points, falling to 0 for a guess 10 times too high or too low.
 
