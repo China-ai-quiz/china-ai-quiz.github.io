@@ -54,12 +54,6 @@ main{min-height:calc(100vh - 165px)}
 .collage svg{display:block;width:100%;height:100%}
 .headline{display:grid;grid-template-columns:minmax(0,1fr) 78px;gap:22px;align-items:end;margin:38px 0 28px}
 .slash{height:84px;width:36px;background:var(--olive);transform:skew(-29deg);justify-self:center;margin-bottom:5px}
-.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:6px solid var(--olive)}
-.step{padding:21px 20px 24px 0;display:grid;grid-template-columns:22px 1fr;gap:4px 10px;align-content:start}
-.step+.step{padding-left:22px;border-left:1px solid var(--dark)}
-.step span{font-weight:600;color:var(--gray);line-height:1.4}
-.step h3{font-size:1.2rem;line-height:1.25;font-weight:600}
-.step p{grid-column:2;font-size:.95rem;line-height:1.5;color:var(--gray)}
 .rules{padding-top:16px;margin-top:24px;border-top:1px solid var(--dark)}
 /* Buttons */
 .button{display:inline-flex;align-items:center;justify-content:center;gap:24px;min-height:50px;padding:11px 25px;background:var(--olive);color:var(--black);border:1px solid var(--olive);border-radius:2px;font-weight:600;text-decoration:none;transition:background-color .15s,border-color .15s,color .15s}
@@ -146,7 +140,6 @@ footer a{color:inherit}
   .progress{gap:3px}.progress i{width:9px}
   .welcome{padding:26px 0 30px}.headline{margin:29px 0 24px;grid-template-columns:minmax(0,1fr) 32px;gap:12px}
   h1{font-size:clamp(2.15rem,8vw,3.5rem)}.slash{width:17px;height:57px;margin-bottom:3px}
-  .steps{grid-template-columns:1fr;border-top-width:5px}.step,.step+.step{padding:13px 0 15px;border-left:0;grid-template-columns:17px 1fr}.step+.step{border-top:1px solid var(--dark)}
   .quiz,.results{padding:32px 0 46px}
   .row{grid-template-columns:minmax(0,1fr) 5.6em;gap:6px 18px;padding:13px 0}.row .nm{grid-column:1/-1}.row .nm small{display:inline;margin-left:8px}
   .mark{width:22px;height:22px}
@@ -186,13 +179,8 @@ SOFTWARE.
   <section class="welcome" id="welcome">
     <div class="collage" id="collage" role="img" aria-label="Collage of the DeepSeek, Moonshot AI, Z.ai, MiniMax, StepFun and Doubao logos"></div>
     <div class="headline"><h1>How big are Chinese AI companies?</h1><span class="slash" aria-hidden="true"></span></div>
-    <div class="steps">
-      <div class="step"><span>1</span><h3>Take the quiz</h3><p>Make five guesses about how Chinese AI companies compare with OpenAI and Anthropic.</p></div>
-      <div class="step"><span>2</span><h3>See the answers</h3><p>Compare your guesses with the reported figures and see where the biggest gaps are.</p></div>
-      <div class="step"><span>3</span><h3>Get your score</h3><p>See your ranking at the end, based on how close your guesses are.</p></div>
-    </div>
-    <button class="button" id="start">Start the quiz <span aria-hidden="true">→</span></button>
-    <div class="rules small"><p>Scoring: 100 points for an exact guess, falling to 0 for a guess 10 times too high or too low.</p><p id="rec" hidden>We record your guesses anonymously.</p></div>
+    <button class="button" id="start">Start <span aria-hidden="true">→</span></button>
+    <div class="rules small"><p>Scoring: 100 points for an exact guess, 50 for about 3 times too high/low, and 0 for 10 times too high/low.</p><p id="rec" hidden>We record your guesses anonymously.</p></div>
   </section>
   <section class="quiz" id="stage" hidden>
     <h2 id="qt" tabindex="-1"></h2>
