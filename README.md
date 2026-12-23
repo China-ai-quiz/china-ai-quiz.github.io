@@ -49,9 +49,9 @@ not equally solid:
 
 ## Design
 
-Black, white and one blue, with flat shapes and bold type in the spirit of 1960s Japanese graphic design. The drawings
-are original: company logos in rounded frames, with tapering curves between them. Zilan had the idea for the front page
-logo collage and wrote the score titles.
+Black, white and one blue. The front page is a wandering hand-drawn line with company logos on torn pieces of paper, in
+the spirit of 1950s magazine covers; the drawing is original. The answer box, score and share image use the same torn
+paper. Zilan had the idea for the front page logo collage and wrote the score titles.
 
 Fonts: Archivo for text and Besley for the large figures.
 
