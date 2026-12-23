@@ -32,8 +32,7 @@ Spoilers below: play first if you want an honest score.
 Computing power is counted as the number of Nvidia B300 chips that would provide it. Annualized revenue is recent
 revenue scaled up to a full year.
 
-Each answer in the quiz links its sources, and the "Notes" under it explain how the figure was built. The numbers are
-not equally solid:
+Each answer in the quiz links its sources. The numbers are not equally solid:
 
 - **Employees:** DeepSeek does not publish a headcount. The 400 comes from Revelio Labs, a workforce-data company. At
   least 317 people are named on DeepSeek's April 2026 technical report, which fits. But it may be too high: the
@@ -57,8 +56,7 @@ Fonts: Archivo for text and Besley for the large figures.
 
 ## Files
 
-- `index.html`: the whole quiz. The questions, answers, notes and sources are in the list called `Q` near the top of
-  the script.
+- `index.html`: the whole quiz. The questions, answers and sources are in the list called `Q` near the top of the script.
 - `card.png`: the preview image shown when the link is shared. It is made from `card.html`; the command is in a comment
   at the top of that file.
 
