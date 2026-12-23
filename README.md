@@ -11,7 +11,7 @@ This is a draft.
 Open https://cherylwu3.github.io/rsi-quiz-china/. The page is published from this repository, so a change pushed to
 `main` appears there after a minute or two. It asks search engines not to list it.
 
-To guess, drag the bar or type in the box beside it. The box takes numbers (5,300 or $200k), fractions (1/100),
+To guess, drag the Chinese company's bar or type in the box beside it. The box takes numbers (5,300 or $200k), fractions (1/100),
 percentages (1%) and decimals. A fraction or percentage always means a share of the US company's figure.
 
 An exact guess earns 100 points. A guess 2 times too high or too low earns 80, 3 times 70, 5 times 50, and 10 times or
@@ -49,10 +49,9 @@ not equally solid:
 
 ## Design
 
-The look is modeled on the Japanese designer Kazumasa Nagai: black and white plus mustard, rust red and teal, with
-rounded frames and tapering corners as on his 1960s covers. The results screen borrows the white cover, spotted creature
-and paper band of a book about his work. The drawings are original. Zilan had the idea for the front page logo collage
-and wrote the score titles.
+Black, white and one blue, with flat shapes and bold type in the spirit of 1960s Japanese graphic design. The drawings
+are original: company logos in rounded frames, with tapering curves between them. Zilan had the idea for the front page
+logo collage and wrote the score titles.
 
 Fonts: Archivo for text and Besley for the large figures.
 
