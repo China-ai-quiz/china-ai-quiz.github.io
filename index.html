@@ -94,6 +94,9 @@ main{min-height:calc(100vh - 168px)}
 .cap{margin-top:16px;max-width:78ch}
 .panel{margin-top:20px}
 .panel p+p{margin-top:8px}
+ul{margin:4px 0 0;padding-left:1.15em}
+.feedback ul{margin-top:6px}
+.src{margin-top:18px}
 .go{margin-top:22px}
 .told{display:flex;align-items:center;gap:30px}
 .told .feedback{flex:1}
@@ -189,13 +192,12 @@ SOFTWARE.
       <div class="collage" id="collage" role="img" aria-label="Collage of the DeepSeek, Moonshot AI, Z.ai, MiniMax, StepFun and Doubao logos on torn paper, joined by a wandering line"></div>
       <div class="lead"><h1>How big are Chinese AI&nbsp;companies?</h1><button class="button" id="start">Start <span aria-hidden="true">→</span></button></div>
     </div>
-    <div class="rules small"><p>Scoring: 100 points for an exact guess, 0 if you’re 10 times off or more.</p><p id="rec" hidden>We record your guesses anonymously.</p></div>
+    <div class="rules small"><p>Scoring:</p><ul><li>100 for an exact guess</li><li>75 for a guess 2.5× away from the actual number</li><li>0 for a guess 10× away from the actual number</li></ul><p id="rec" hidden>We record your guesses anonymously.</p></div>
   </section>
   <section class="quiz" id="stage" hidden>
     <h2 id="qt" tabindex="-1"></h2>
     <p class="small spec" id="sp"></p>
     <div class="chart pre" id="chart"></div>
-    <p class="small cap" id="cap"></p>
     <div class="panel" id="panel"></div>
   </section>
   <section class="results" id="results" hidden></section>
@@ -215,8 +217,8 @@ const paths={
 'OpenAI':`<path d="M9.205 8.658v-2.26c0-.19.072-.333.238-.428l4.543-2.616c.619-.357 1.356-.523 2.117-.523 2.854 0 4.662 2.212 4.662 4.566 0 .167 0 .357-.024.547l-4.71-2.759a.797.797 0 00-.856 0l-5.97 3.473zm10.609 8.8V12.06c0-.333-.143-.57-.429-.737l-5.97-3.473 1.95-1.118a.433.433 0 01.476 0l4.543 2.617c1.309.76 2.189 2.378 2.189 3.948 0 1.808-1.07 3.473-2.76 4.163zM7.802 12.703l-1.95-1.142c-.167-.095-.239-.238-.239-.428V5.899c0-2.545 1.95-4.472 4.591-4.472 1 0 1.927.333 2.712.928L8.23 5.067c-.285.166-.428.404-.428.737v6.898zM12 15.128l-2.795-1.57v-3.33L12 8.658l2.795 1.57v3.33L12 15.128zm1.796 7.23c-1 0-1.927-.332-2.712-.927l4.686-2.712c.285-.166.428-.404.428-.737v-6.898l1.974 1.142c.167.095.238.238.238.428v5.233c0 2.545-1.974 4.472-4.614 4.472zm-5.637-5.303l-4.544-2.617c-1.308-.761-2.188-2.378-2.188-3.948A4.482 4.482 0 014.21 6.327v5.423c0 .333.143.571.428.738l5.947 3.449-1.95 1.118a.432.432 0 01-.476 0zm-.262 3.9c-2.688 0-4.662-2.021-4.662-4.519 0-.19.024-.38.047-.57l4.686 2.71c.286.167.571.167.856 0l5.97-3.448v2.26c0 .19-.07.333-.237.428l-4.543 2.616c-.619.357-1.356.523-2.117.523zm5.899 2.83a5.947 5.947 0 005.827-4.756C22.287 18.339 24 15.84 24 13.296c0-1.665-.713-3.282-1.998-4.448.119-.5.19-.999.19-1.498 0-3.401-2.759-5.947-5.946-5.947-.642 0-1.26.095-1.88.31A5.962 5.962 0 0010.205 0a5.947 5.947 0 00-5.827 4.757C1.713 5.447 0 7.945 0 10.49c0 1.666.713 3.283 1.998 4.448-.119.5-.19 1-.19 1.499 0 3.401 2.759 5.946 5.946 5.946.642 0 1.26-.095 1.88-.309a5.96 5.96 0 004.162 1.713z"/>`,
 'Anthropic':`<path d="M13.827 3.52h3.603L24 20h-3.603l-6.57-16.48zm-7.258 0h3.767L16.906 20h-3.674l-1.343-3.461H5.017l-1.344 3.46H0L6.57 3.522zm4.132 9.959L8.453 7.687 6.205 13.48H10.7z"/>`};
 const Q=[
-  {t:'Headcount',k:'v',f:'people',u:'employees',cap:'Employees',
-   h:'How many employees does DeepSeek have?',sp:'All staff, not only researchers',
+  {t:'Headcount',k:'v',f:'people',u:'employees',
+   h:'How many employees does DeepSeek have?',sp:'(all staff)',
    us:{n:'Anthropic',s:'30 Sep 2026',v:5300,l:'~5,300'},
    cn:{n:'DeepSeek',s:'Jun 2026, estimate',v:400,l:'~400'},
    rel:r=>r>=1?`That’s 1/${num(r)} of Anthropic’s.`:`That’s ${X(1/r)} Anthropic’s.`,
@@ -224,8 +226,8 @@ const Q=[
    ans:'~400',line:'Anthropic’s is about 13× that.',
    ds:[['Anthropic','<a href="https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm" target="_blank" rel="noopener">IPO prospectus</a> (SEC filing, Nov 2026)'],['DeepSeek','<a href="https://www.reveliolabs.com/companies/deepseek/employees" target="_blank" rel="noopener">Revelio Labs</a> estimate (396, June 2026)']]},
 
-  {t:'Compute',k:'r',f:'b300',cap:'Compute, in Nvidia B300-chip equivalents',ad:50,
-   h:'How does DeepSeek’s compute compare with OpenAI’s?',sp:'Projected compute access at end-2026, Center for Technology & Statecraft',
+  {t:'Compute',k:'r',f:'b300',ad:50,
+   h:'How does DeepSeek’s compute compare with OpenAI’s?',sp:'In Nvidia B300-chip equivalents, projected access at end-2026',
    us:{n:'OpenAI',s:'end-2026 projection',v:1.8e6,l:'1.8M'},
    cn:{n:'DeepSeek',s:'end-2026 projection',v:35e3,l:'35k'},
    rel:r=>r>=1?`1/${num(r)} of OpenAI’s`:`${X(1/r)} OpenAI’s`,
@@ -233,8 +235,8 @@ const Q=[
    ans:'~1/50 of OpenAI’s',line:'OpenAI has 1.8M B300 equivalents and DeepSeek has 35k.',
    ds:[['OpenAI','<a href="https://techstatecraft.org/compute/" target="_blank" rel="noopener">Center for Technology &amp; Statecraft</a> (Dec 2026), Table D1'],['DeepSeek','same study, Table C1']]},
 
-  {t:'Pay',k:'v',f:'usd',u:'a year',cap:'Staff cost per employee, per year',
-   h:'How much does Z.ai spend per employee a year?',sp:'Salary, benefits and stock pay, as a cost to the company',
+  {t:'Pay',k:'v',f:'usd',u:'a year',
+   h:'How much does Z.ai spend per employee a year?',sp:'Includes equity',
    us:{n:'Anthropic',s:'year to Sep 2026',v:3624398,l:'$3.62M'},
    cn:{n:'Z.ai',s:'year to Jun 2026',v:195085,l:'$195k'},
    rel:r=>r>=1?`That’s 1/${num(r)} of Anthropic’s.`:`That’s ${X(1/r)} Anthropic’s.`,
@@ -242,8 +244,8 @@ const Q=[
    ans:'~$195k',line:'Anthropic’s is about 19× that.',
    ds:[['Anthropic','<a href="https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm" target="_blank" rel="noopener">IPO prospectus</a> (SEC filing, Nov 2026)'],['Z.ai','<a href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0419/2026041900085.pdf" target="_blank" rel="noopener">2025 annual report</a> and <a href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0924/2026092401583.pdf" target="_blank" rel="noopener">2026 interim report</a> (Hong Kong Stock Exchange)']]},
 
-  {t:'Revenue',k:'v',f:'usd',u:'a year',cap:'Annualized revenue',
-   h:'What was Moonshot AI’s annualized revenue in August?',sp:'Recent revenue scaled up to a year. Moonshot AI makes Kimi.',
+  {t:'Revenue',k:'v',f:'usd',u:'a year',
+   h:'What was Moonshot AI’s annualized revenue in August?',sp:'Moonshot AI makes Kimi',
    us:{n:'OpenAI',s:'early Oct 2026',v:50e9,l:'$50B'},
    cn:{n:'Moonshot AI',s:'Aug 2026',v:1e9,l:'$1B'},
    rel:r=>r>=1?`That’s 1/${num(r)} of OpenAI’s.`:`That’s ${X(1/r)} OpenAI’s.`,
@@ -251,8 +253,8 @@ const Q=[
    ans:'~$1B',line:'OpenAI’s is about 50× that.',
    ds:[['OpenAI','Financial Times via <a href="https://news.bgov.com/artificial-intelligence/openais-annualized-revenue-nears-50-billion-ft-says" target="_blank" rel="noopener">Bloomberg</a> (Oct 2026); anonymous sources'],['Moonshot AI','<a href="https://www.bloomberg.com/news/articles/2026-09-11/china-ai-star-moonshot-eyes-2-billion-annualized-sales-in-2026" target="_blank" rel="noopener">Bloomberg</a> (Sep 2026); anonymous sources']]},
 
-  {t:'Funding',k:'r',f:'usd',cap:'Capital raised from investors',
-   h:'How does Z.ai’s funding compare with Anthropic’s?',sp:'New money received from share sales, including IPOs, and convertible debt',
+  {t:'Funding',k:'r',f:'usd',
+   h:'How does Z.ai’s funding compare with Anthropic’s?',sp:'Includes IPOs and convertible debt',
    us:{n:'Anthropic',s:'to Nov 2026',v:258.678e9,l:'$259B'},
    cn:{n:'Z.ai',s:'to Sep 2026',v:10.858e9,l:'$10.9B+'},
    rel:r=>r>=1?`1/${num(r)} of Anthropic’s`:`${X(1/r)} Anthropic’s`,
@@ -356,7 +358,6 @@ function show(){
   $('progress').innerHTML=Q.map((_,k)=>`<i${k<=i?' class="on"':''}></i>`).join('');
   $('qt').textContent=q.h;
   $('sp').textContent=q.sp;
-  $('cap').textContent=q.cap+'.';
   $('chart').className='chart pre';
   // Not a number field: browsers reject "/" there, and phone number pads do not have the key.
   $('chart').innerHTML=row('us',q.us.n,q.us.s,q.k==='v'?q.us.l:'')+row('cn',q.cn.n,q.cn.s,'<input id="num" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" aria-label="Type your guess" aria-describedby="say">');
@@ -424,7 +425,7 @@ function check(){
   if(fits(q,s))return true;
   n.setAttribute('aria-invalid','true');
   $('say').textContent=s===null||s<=0?`Please type a number${q.f==='usd'&&q.k==='v'?' such as $20k, $20M or $20B':''} or a fraction such as 1/2.`
-    :s>TYPE[1]?`That is more than 10 times ${q.us.n}’s. Please type a smaller guess.`
+    :s>TYPE[1]?`That is more than 10 times ${q.us.n}’s. Please type ${q.k==='r'?'a fraction such as 1/2':'a smaller guess'}.`
     :q.k==='v'&&q.f==='usd'?'That is very small. Did you mean to add k, M or B?':'That is very small. Please type a larger guess.';
   return false;
 }
@@ -435,7 +436,7 @@ function upd(typing){
   bar('us',100/S);
   bar('cn',100/(r*S));
   const same=Math.abs(Math.log(r))<.005,rel=same?q.eq:q.rel(r);
-  $('say').innerHTML=!moved?`Drag ${q.cn.n}’s bar, or type a number or a fraction such as 1/2.`
+  $('say').innerHTML=!moved?'Drag the bar, or type a number.'
     :q.k==='r'?`Your guess: <b>${rel}</b>`:`Your guess: <b>${label(q,x)} ${q.u}</b>. ${rel}`;
   if(!typing){$('num').value=label(q,x);$('num').removeAttribute('aria-invalid')}
   $('guess').setAttribute('aria-valuenow',+(100/r).toPrecision(3));
@@ -444,15 +445,13 @@ function upd(typing){
 
 function reveal(){
   const q=Q[i],ra=q.us.v/q.cn.v,rg=ratio(q,x);
-  // f is how many times off the guess is. Points: exact 100, 2 times off 80, then 10 fewer for each further time, so 10 times off gets 0.
+  // f is how many times off the guess is. Points: exact 100, 2 times off 80, 2.5 times 75, then 10 fewer for each further time, so 10 times off gets 0.
   const f=Math.max(rg/ra,ra/rg),pts=Math.round(f<2?120-20*f:Math.max(0,100-10*f));
   const verdict=f<1.25?'Spot on':`Your guess was ${sig(f).toLocaleString('en-US')}× too ${rg<ra?'high':'low'}`;
   res.push({t:q.t,rg,ra,ad:q.ad||ra,pts,g:x});
   const S=Math.max(1,1/rg);
   $('guess').remove();
   $('chart').className='chart';
-  // Sources go in the caption under the chart once the answer is shown.
-  $('cap').innerHTML=q.cap+'. Sources: '+q.ds.map(([f,h])=>`${f}, ${h}`).join('. ')+'.';
   bar('us',100/S);
   val('us',q.us.l);val('cn',q.cn.l);
   // The bar slides from the guess to the answer; a line marks where the guess was.
@@ -462,9 +461,10 @@ function reveal(){
   const cb=document.querySelector('.bar.cn'),grow=()=>{cb.style.width=w+'%'};
   reduce?grow():requestAnimationFrame(()=>requestAnimationFrame(grow));
   const beat=beaten(i,pts);tell(i,x,pts);
-  $('panel').innerHTML=`<div class="told"><div class="feedback"><p><b>Answer: ${q.ans}.</b> ${q.line}</p>
-    <p>${verdict}. You get ${pts} of 100 points.</p></div>${beat===null?'':`<p class="sign"><svg viewBox="0 0 250 180" aria-hidden="true"><path d="M69.1 58.2L62.2 59.4L55.3 60.6L48.4 61.8L41.4 62.9L34.5 63.9L27.8 64.5L21.8 63.9L17.7 60.5L16.5 55.1L17 48.6L18 41.7L18.9 34.7L20.3 28.2L23.1 22.7L27.4 18.5L33 15.9L39.3 14.8L46.1 14.3L53.2 13.9L60.4 13.5L67.7 13.3L75.1 13.1L82.6 13L90 12.8L97.2 12.6L104.1 12.7L110.3 13.9L115.5 16.9L119.2 21.9L121.4 28.1L122.5 35L123.3 42.4L125.1 50L129.7 57L137.3 60.5L145.1 60.4L152.3 59L159.2 57.5L166.2 55.8L173.1 54.1L180.1 52.5L187 50.9L193.9 49.4L200.8 48L207.5 46.6L214 45.7L219.9 46L224.8 48.9L228.1 54.1L229.6 60.6L230.1 67.6L230.5 74.8L231 82L231.5 89L232 96L232.4 103L232.8 109.9L233.2 116.9L233.6 123.8L234 130.8L234.5 137.8L235 144.6L234.9 151.2L233.4 157L230 161.5L225.1 164.3L219.2 165.6L212.7 166L205.9 166.1L199.1 166.2L192.2 166.2L185.1 166.3L178.1 166.5L171.1 166.9L164.6 166.9L158.8 165.3L154.2 162L151 157.3L149.3 151.4L148 144.9L146.6 138.2L145.2 131.3L143.8 124.2L143 119.9L137.9 120.7L138.5 125.1L139.6 132.3L140.8 139.3L142.1 146.1L143.5 152.9L145.6 159.9L149.8 166.3L156.2 170.8L163.8 172.9L171.3 172.9L178.4 172.2L185.4 171.6L192.3 171.2L199.1 171L206 171L212.8 171.1L219.8 170.9L227.1 169.5L233.7 165.7L238.4 159.4L240.4 151.9L240.6 144.5L240.1 137.4L239.6 130.4L239.1 123.5L238.6 116.5L238.1 109.6L237.5 102.6L237 95.6L236.5 88.6L235.9 81.6L235.3 74.5L234.8 67.3L234.1 59.9L232.5 52.3L228.6 45.3L221.8 40.7L213.9 39.6L206.5 40.4L199.5 41.9L192.6 43.5L185.6 45.1L178.7 46.9L171.8 48.5L164.9 50.2L158 51.7L151.1 53.2L144.5 54.4L138.5 54.4L133.5 52.4L130.2 47.7L128.4 41.4L127.3 34.3L126 26.9L123.5 19.6L119 13.2L112.3 8.9L104.7 7.2L97.2 6.9L89.8 7.2L82.4 7.7L75 8.1L67.6 8.5L60.2 8.8L53 9L45.9 9.2L38.8 9.4L31.3 10.4L24.1 13.7L18.4 19.2L14.8 26.3L13.2 33.8L12.2 40.9L11.3 48L10.8 55.6L13.1 63.5L19.8 68.8L27.8 69.5L35.1 68.7L42.1 67.8L49.1 67L56.1 66.1L63.1 65.2L70.1 64.1Z" fill="#131415" stroke="#131415" stroke-width=".6" stroke-linejoin="round"/><path d="M24 34L29 33.2L33 32L37.7 32.4L42.2 32.1L45.5 30.8L50.4 27.6L54.7 26.1L59.3 26.3L64.1 27.9L68.3 27.8L74.4 28.7L78.3 29.8L83 28.4L86.8 28.1L91.9 29L96.4 27L101.2 27.8L104.2 27L109.2 27.1L115 27.1L118.4 28.4L122.9 26L127.5 25.4L131.7 25.6L136.4 28.5L142.2 28.9L145.4 28.5L150.6 29.6L154 26.3L159.6 25.4L163.8 26.4L168.1 23.9L173.1 26.6L178.3 28.2L182.4 25.8L186.6 25.6L191.2 23.8L195.3 22.9L200.9 23.2L204.1 24.2L208.4 23.3L213.9 23.4L218 22L218.7 27L220.2 30.9L220.8 35.9L219.9 39.4L221.4 44.7L223.7 49.5L224.5 52.7L224.6 58.4L225.3 62L224.7 67.4L227.5 71.3L228.6 75.2L226.7 80.8L226.6 84.8L228.7 89.7L230 94L230 99L227.8 103.4L225.1 108.1L223.8 111.6L223.2 117L220.5 121L220.4 126.5L217.2 130.3L214.2 135.8L212.9 140.3L214 144.5L214 150L32 160L30.1 155.6L32.9 149.9L31 147.1L30.6 141.2L32.4 136.6L32.5 133.5L34.1 127.8L32.9 122.8L32.1 120.3L30.9 115.3L28.5 109.6L26 106.9L25.2 101.6L25.2 97L25.9 93.2L25.4 88.6L25.4 82.8L27.2 79.8L25.6 75L22.5 69.7L23.2 66.2L24.5 61L24.8 57.5L23.2 51.4L24.4 47.4L24.5 42.8L23.8 38.9Z" fill="#F3F1EE" stroke="#F3F1EE" stroke-width="9" stroke-linejoin="round"/><path d="M24 34L29 33.2L33 32L37.7 32.4L42.2 32.1L45.5 30.8L50.4 27.6L54.7 26.1L59.3 26.3L64.1 27.9L68.3 27.8L74.4 28.7L78.3 29.8L83 28.4L86.8 28.1L91.9 29L96.4 27L101.2 27.8L104.2 27L109.2 27.1L115 27.1L118.4 28.4L122.9 26L127.5 25.4L131.7 25.6L136.4 28.5L142.2 28.9L145.4 28.5L150.6 29.6L154 26.3L159.6 25.4L163.8 26.4L168.1 23.9L173.1 26.6L178.3 28.2L182.4 25.8L186.6 25.6L191.2 23.8L195.3 22.9L200.9 23.2L204.1 24.2L208.4 23.3L213.9 23.4L218 22L218.7 27L220.2 30.9L220.8 35.9L219.9 39.4L221.4 44.7L223.7 49.5L224.5 52.7L224.6 58.4L225.3 62L224.7 67.4L227.5 71.3L228.6 75.2L226.7 80.8L226.6 84.8L228.7 89.7L230 94L230 99L227.8 103.4L225.1 108.1L223.8 111.6L223.2 117L220.5 121L220.4 126.5L217.2 130.3L214.2 135.8L212.9 140.3L214 144.5L214 150L32 160L30.1 155.6L32.9 149.9L31 147.1L30.6 141.2L32.4 136.6L32.5 133.5L34.1 127.8L32.9 122.8L32.1 120.3L30.9 115.3L28.5 109.6L26 106.9L25.2 101.6L25.2 97L25.9 93.2L25.4 88.6L25.4 82.8L27.2 79.8L25.6 75L22.5 69.7L23.2 66.2L24.5 61L24.8 57.5L23.2 51.4L24.4 47.4L24.5 42.8L23.8 38.9Z" fill="#131415"/></svg><span>You beat <b>${beat}%</b> of people on this question</span></p>`}</div>
-    <button class="button go" id="next">${i<Q.length-1?'Next question':'See your results'} <span aria-hidden="true">→</span></button>`;
+  $('panel').innerHTML=`<div class="told"><div class="feedback"><p><b>Answer: ${q.ans}.</b></p>
+    <ul><li>${q.line}</li><li>${verdict}.</li><li>${pts} out of 100 points.</li></ul></div>${beat===null?'':`<p class="sign"><svg viewBox="0 0 250 180" aria-hidden="true"><path d="M69.1 58.2L62.2 59.4L55.3 60.6L48.4 61.8L41.4 62.9L34.5 63.9L27.8 64.5L21.8 63.9L17.7 60.5L16.5 55.1L17 48.6L18 41.7L18.9 34.7L20.3 28.2L23.1 22.7L27.4 18.5L33 15.9L39.3 14.8L46.1 14.3L53.2 13.9L60.4 13.5L67.7 13.3L75.1 13.1L82.6 13L90 12.8L97.2 12.6L104.1 12.7L110.3 13.9L115.5 16.9L119.2 21.9L121.4 28.1L122.5 35L123.3 42.4L125.1 50L129.7 57L137.3 60.5L145.1 60.4L152.3 59L159.2 57.5L166.2 55.8L173.1 54.1L180.1 52.5L187 50.9L193.9 49.4L200.8 48L207.5 46.6L214 45.7L219.9 46L224.8 48.9L228.1 54.1L229.6 60.6L230.1 67.6L230.5 74.8L231 82L231.5 89L232 96L232.4 103L232.8 109.9L233.2 116.9L233.6 123.8L234 130.8L234.5 137.8L235 144.6L234.9 151.2L233.4 157L230 161.5L225.1 164.3L219.2 165.6L212.7 166L205.9 166.1L199.1 166.2L192.2 166.2L185.1 166.3L178.1 166.5L171.1 166.9L164.6 166.9L158.8 165.3L154.2 162L151 157.3L149.3 151.4L148 144.9L146.6 138.2L145.2 131.3L143.8 124.2L143 119.9L137.9 120.7L138.5 125.1L139.6 132.3L140.8 139.3L142.1 146.1L143.5 152.9L145.6 159.9L149.8 166.3L156.2 170.8L163.8 172.9L171.3 172.9L178.4 172.2L185.4 171.6L192.3 171.2L199.1 171L206 171L212.8 171.1L219.8 170.9L227.1 169.5L233.7 165.7L238.4 159.4L240.4 151.9L240.6 144.5L240.1 137.4L239.6 130.4L239.1 123.5L238.6 116.5L238.1 109.6L237.5 102.6L237 95.6L236.5 88.6L235.9 81.6L235.3 74.5L234.8 67.3L234.1 59.9L232.5 52.3L228.6 45.3L221.8 40.7L213.9 39.6L206.5 40.4L199.5 41.9L192.6 43.5L185.6 45.1L178.7 46.9L171.8 48.5L164.9 50.2L158 51.7L151.1 53.2L144.5 54.4L138.5 54.4L133.5 52.4L130.2 47.7L128.4 41.4L127.3 34.3L126 26.9L123.5 19.6L119 13.2L112.3 8.9L104.7 7.2L97.2 6.9L89.8 7.2L82.4 7.7L75 8.1L67.6 8.5L60.2 8.8L53 9L45.9 9.2L38.8 9.4L31.3 10.4L24.1 13.7L18.4 19.2L14.8 26.3L13.2 33.8L12.2 40.9L11.3 48L10.8 55.6L13.1 63.5L19.8 68.8L27.8 69.5L35.1 68.7L42.1 67.8L49.1 67L56.1 66.1L63.1 65.2L70.1 64.1Z" fill="#131415" stroke="#131415" stroke-width=".6" stroke-linejoin="round"/><path d="M24 34L29 33.2L33 32L37.7 32.4L42.2 32.1L45.5 30.8L50.4 27.6L54.7 26.1L59.3 26.3L64.1 27.9L68.3 27.8L74.4 28.7L78.3 29.8L83 28.4L86.8 28.1L91.9 29L96.4 27L101.2 27.8L104.2 27L109.2 27.1L115 27.1L118.4 28.4L122.9 26L127.5 25.4L131.7 25.6L136.4 28.5L142.2 28.9L145.4 28.5L150.6 29.6L154 26.3L159.6 25.4L163.8 26.4L168.1 23.9L173.1 26.6L178.3 28.2L182.4 25.8L186.6 25.6L191.2 23.8L195.3 22.9L200.9 23.2L204.1 24.2L208.4 23.3L213.9 23.4L218 22L218.7 27L220.2 30.9L220.8 35.9L219.9 39.4L221.4 44.7L223.7 49.5L224.5 52.7L224.6 58.4L225.3 62L224.7 67.4L227.5 71.3L228.6 75.2L226.7 80.8L226.6 84.8L228.7 89.7L230 94L230 99L227.8 103.4L225.1 108.1L223.8 111.6L223.2 117L220.5 121L220.4 126.5L217.2 130.3L214.2 135.8L212.9 140.3L214 144.5L214 150L32 160L30.1 155.6L32.9 149.9L31 147.1L30.6 141.2L32.4 136.6L32.5 133.5L34.1 127.8L32.9 122.8L32.1 120.3L30.9 115.3L28.5 109.6L26 106.9L25.2 101.6L25.2 97L25.9 93.2L25.4 88.6L25.4 82.8L27.2 79.8L25.6 75L22.5 69.7L23.2 66.2L24.5 61L24.8 57.5L23.2 51.4L24.4 47.4L24.5 42.8L23.8 38.9Z" fill="#F3F1EE" stroke="#F3F1EE" stroke-width="9" stroke-linejoin="round"/><path d="M24 34L29 33.2L33 32L37.7 32.4L42.2 32.1L45.5 30.8L50.4 27.6L54.7 26.1L59.3 26.3L64.1 27.9L68.3 27.8L74.4 28.7L78.3 29.8L83 28.4L86.8 28.1L91.9 29L96.4 27L101.2 27.8L104.2 27L109.2 27.1L115 27.1L118.4 28.4L122.9 26L127.5 25.4L131.7 25.6L136.4 28.5L142.2 28.9L145.4 28.5L150.6 29.6L154 26.3L159.6 25.4L163.8 26.4L168.1 23.9L173.1 26.6L178.3 28.2L182.4 25.8L186.6 25.6L191.2 23.8L195.3 22.9L200.9 23.2L204.1 24.2L208.4 23.3L213.9 23.4L218 22L218.7 27L220.2 30.9L220.8 35.9L219.9 39.4L221.4 44.7L223.7 49.5L224.5 52.7L224.6 58.4L225.3 62L224.7 67.4L227.5 71.3L228.6 75.2L226.7 80.8L226.6 84.8L228.7 89.7L230 94L230 99L227.8 103.4L225.1 108.1L223.8 111.6L223.2 117L220.5 121L220.4 126.5L217.2 130.3L214.2 135.8L212.9 140.3L214 144.5L214 150L32 160L30.1 155.6L32.9 149.9L31 147.1L30.6 141.2L32.4 136.6L32.5 133.5L34.1 127.8L32.9 122.8L32.1 120.3L30.9 115.3L28.5 109.6L26 106.9L25.2 101.6L25.2 97L25.9 93.2L25.4 88.6L25.4 82.8L27.2 79.8L25.6 75L22.5 69.7L23.2 66.2L24.5 61L24.8 57.5L23.2 51.4L24.4 47.4L24.5 42.8L23.8 38.9Z" fill="#131415"/></svg><span>You beat <b>${beat}%</b> of people on this question</span></p>`}</div>
+    <div class="small src"><p>Sources:</p><ul>${q.ds.map(([f,h])=>`<li>${f}, ${h}.</li>`).join('')}</ul></div>
+    <button class="button go" id="next">${i<Q.length-1?'Next':'Results'} <span aria-hidden="true">→</span></button>`;
   $('next').onclick=()=>{i++;if(i<Q.length){show();scrollTo(0,0)}else results()};
   $('next').focus({preventScroll:true});
   // If the chart has scrolled off the top (phones), bring the question and chart back into view.
@@ -490,7 +490,7 @@ function results(){
   const xurl='https://x.com/intent/tweet?text='+encodeURIComponent(msg);
   const ticks=T.map(t=>`<i class="tick${t===1?' par':''}" style="left:${pos(t)}%"></i>`).join('');
   $('results').innerHTML=`<div class="rank"><div class="paper"><svg viewBox="0 0 300 240" aria-hidden="true"><path d="M88 176L81.1 176.7L74.2 177.4L67.3 178L60.4 178.6L53.5 179.1L46.7 179.6L40 180L33.8 179.7L28.4 177.6L24.8 173.5L23.6 167.6L23.7 161L24.5 154.1L25.3 147L26 139.9L26.6 132.8L27.1 125.7L27.6 118.7L28.1 111.7L28.7 104.8L29.2 97.9L29.7 91L30.2 84.1L30.8 77.2L31.3 70.2L32.1 63.5L33.5 57.1L35.9 51.3L39.5 46.4L44.2 42.7L49.6 40.1L55.6 38.4L62 37.1L68.6 35.9L75.4 34.7L82.2 33.5L89 32.4L95.9 31.3L102.7 30.4L109.6 29.5L116.5 28.7L123.4 27.9L130.3 27.1L137.3 26.2L144.1 25.2L150.8 24.6L157.2 25L163.2 26.6L168.5 29.6L172.8 33.7L176.2 38.8L179.1 44.5L181.6 50.7L184 57.1L186.1 63.3L186.7 69.1L184.5 73.7L180 76.6L174.2 78.2L167.7 79.6L161.1 81.1L154.4 82.4L147.6 83.8L140.7 85.3L133.6 86.8L126.2 88.5L118.7 91.5L111.9 96.8L107.9 104.4L106.6 112.3L106.7 119.8L107.1 126.9L107.6 134L108.2 141L108.9 148L109.6 155L110.4 162L111.1 168.9L111.8 175.8L112.4 182.8L112.9 189.7L113.4 196.7L114 204L115.4 211.7L118.9 219.1L124.9 224.8L132.4 227.8L140 228.5L147.3 228.1L154.3 227.5L161.2 226.9L168.1 226.2L174.8 225.6L181.5 224.9L188.2 224.2L194.9 223.6L201.6 223L208.4 222.5L215.3 222L222.4 221.4L229.5 220.6L236.7 219.8L243.9 218.9L251.2 218L258.6 216.8L266 214.6L273 210.8L278.6 205L282 197.9L283.3 190.3L283.3 182.8L282.7 175.6L282 168.6L281.3 161.5L280.7 154.5L280.2 147.4L279.7 140.4L279.3 133.5L278.8 126.7L278.3 120L277.8 113.4L277.5 106.7L277.2 100L276.5 93L274.6 85.6L269.4 78.7L261 76.2L253.2 78.1L246.7 81.4L240.8 84.9L234.9 88.3L229.1 91.7L223.2 95.1L217.3 98.4L211.2 101.8L205.1 105L198.8 108.1L192.4 111.1L185.8 114.1L179.4 116.9L180.4 116.5L178.5 122L181.2 122.2L188.1 119.4L194.8 116.7L201.5 113.9L208 110.9L214.4 107.7L220.6 104.3L226.5 100.9L232.4 97.4L238.3 94L244.1 90.6L249.8 87.2L255.5 84.5L260.9 83.2L265.3 84.5L268.1 88.6L269.6 94.3L270.5 100.7L271.2 107.2L271.9 113.8L272.4 120.5L273 127.2L273.5 133.9L274 140.8L274.5 147.8L275.1 154.9L275.5 161.9L275.9 169L276.3 176.1L276.7 183L276.6 189.7L275.6 195.9L273.1 201.3L269 205.6L263.5 208.6L257.1 210.5L250.2 211.6L243.1 212.5L235.9 213.3L228.8 214.1L221.7 214.8L214.7 215.5L207.8 216.2L201 217L194.3 217.7L187.6 218.4L180.9 219.1L174.2 219.7L167.5 220.3L160.7 220.9L153.8 221.5L146.9 222L140.2 222.1L134 221.4L128.7 219.1L124.5 215.1L122 209.6L121 203.2L120.6 196.3L120.2 189.2L119.7 182.2L119.1 175.2L118.4 168.2L117.6 161.2L116.8 154.2L116.1 147.3L115.4 140.3L114.8 133.4L114.3 126.5L113.9 119.6L113.8 112.8L114.7 106.6L117.4 101.3L122.2 97.6L128.3 95.2L135.2 93.6L142.2 92.1L149.1 90.6L155.8 89.1L162.5 87.6L169.1 86.1L175.8 84.7L182.8 82.5L189.4 77.8L192.9 70.1L192.2 62L189.9 55L187.3 48.4L184.7 42L181.5 35.7L177.5 29.8L172.1 24.7L165.5 20.9L158.2 18.9L150.7 18.5L143.4 19.1L136.4 20.2L129.5 21.2L122.7 22.2L115.8 23.1L108.9 24L102 24.8L95.1 25.7L88.2 26.6L81.2 27.7L74.4 28.9L67.6 30L60.9 31L54.2 32.1L47.3 33.9L40.6 37.1L34.7 41.9L30.3 48.2L27.6 55.3L26.2 62.6L25.5 69.7L24.8 76.6L24.1 83.5L23.3 90.4L22.5 97.3L21.9 104.3L21.3 111.2L20.8 118.2L20.2 125.2L19.7 132.2L19.1 139.3L18.5 146.4L18 153.5L17.5 160.7L17.6 168.3L19.5 176.1L24.9 182.4L32.3 185.7L39.9 186.4L47.1 186.2L54 185.7L60.9 185.3L67.8 184.8L74.8 184.3L81.7 183.7L88.7 183Z" fill="#131415" stroke="#131415" stroke-width=".6" stroke-linejoin="round"/><path d="M56 62L60.1 60.6L65.6 58.4L69.9 58.1L74.1 60.4L79 60L82.5 59.7L86.9 58.6L92.8 57.3L95.4 56.1L101.4 55.3L105.6 54.1L108.8 53.3L113.5 56.2L118.7 55.7L122.4 54L128.6 52.3L133.3 54.1L137.8 53.7L141.8 55.5L146.3 56.7L150.5 56.5L154.8 57.4L159.9 57.1L164.9 55.5L168 54.8L172.1 53.1L178.5 51.9L183.1 52.6L186.2 51L191.9 50L194.6 48.6L199.2 47.9L203.6 48L210 48.5L214 47.5L218.2 50L222.6 50.7L226.1 47.6L231.1 45.7L236 46L239.5 49.9L242.8 52.9L241.5 59.1L241.3 64.8L241.3 68.1L241.4 74.9L241.2 77.9L243.9 84L243.1 87.6L247.3 92.2L249.9 95.2L250.9 100.7L253 103.8L254.3 109.8L256.3 113.2L258 118L256 122.1L256.1 127.3L253.8 131.5L252.8 136L249.8 139.8L249.4 145.6L248.1 150.2L246.7 152.6L246.4 157.7L245 162.7L246 168.9L243.9 172.5L243.2 176L240.7 180.6L240 185.7L238 190L48 198L48.9 193.9L51.1 188.6L49.6 185.2L50.4 179.2L49.1 176L48.9 170.4L48.2 166.3L48.5 162.4L50 156.7L49.3 153.2L48.7 148.6L48.3 143L48.8 138.8L48.9 134.3L52.5 130.1L53.3 126.5L53.7 121.2L53 116.6L54 112.8L53.8 106.4L53.8 102.9L54.1 97.4L54.2 92.8L53.9 88.3L54.2 85L52.5 80L53.9 76L53.4 71.8L54.9 66.7Z" fill="#F3F1EE" stroke="#F3F1EE" stroke-width="9" stroke-linejoin="round"/><path d="M56 62L60.1 60.6L65.6 58.4L69.9 58.1L74.1 60.4L79 60L82.5 59.7L86.9 58.6L92.8 57.3L95.4 56.1L101.4 55.3L105.6 54.1L108.8 53.3L113.5 56.2L118.7 55.7L122.4 54L128.6 52.3L133.3 54.1L137.8 53.7L141.8 55.5L146.3 56.7L150.5 56.5L154.8 57.4L159.9 57.1L164.9 55.5L168 54.8L172.1 53.1L178.5 51.9L183.1 52.6L186.2 51L191.9 50L194.6 48.6L199.2 47.9L203.6 48L210 48.5L214 47.5L218.2 50L222.6 50.7L226.1 47.6L231.1 45.7L236 46L239.5 49.9L242.8 52.9L241.5 59.1L241.3 64.8L241.3 68.1L241.4 74.9L241.2 77.9L243.9 84L243.1 87.6L247.3 92.2L249.9 95.2L250.9 100.7L253 103.8L254.3 109.8L256.3 113.2L258 118L256 122.1L256.1 127.3L253.8 131.5L252.8 136L249.8 139.8L249.4 145.6L248.1 150.2L246.7 152.6L246.4 157.7L245 162.7L246 168.9L243.9 172.5L243.2 176L240.7 180.6L240 185.7L238 190L48 198L48.9 193.9L51.1 188.6L49.6 185.2L50.4 179.2L49.1 176L48.9 170.4L48.2 166.3L48.5 162.4L50 156.7L49.3 153.2L48.7 148.6L48.3 143L48.8 138.8L48.9 134.3L52.5 130.1L53.3 126.5L53.7 121.2L53 116.6L54 112.8L53.8 106.4L53.8 102.9L54.1 97.4L54.2 92.8L53.9 88.3L54.2 85L52.5 80L53.9 76L53.4 71.8L54.9 66.7Z" fill="#0799CE"/></svg><b>${pct}%</b></div>
-    <div><h2 id="rank" tabindex="-1">${title}</h2><div class="score">${tot} of ${res.length*100} points</div><p>${line}</p>
+    <div><h2 id="rank" tabindex="-1">${title}</h2><div class="score">${tot} out of ${res.length*100} points</div><p>${line}</p>
     <div class="acts"><a class="button" id="tw" href="${xurl}" target="_blank" rel="noopener">Share on X</a><button class="button second" id="copy">Copy result</button><button class="textbtn" id="again">Play again</button></div></div></div>
     <h3 class="review">Your guesses, compared</h3><p class="small spec">${bias}</p>
     <div class="dots">${res.map(o=>`<div class="drow"><div class="nm">${o.t}<small>You ${o.rg<1?num(+o.rg.toPrecision(2)):X(o.rg).replace(/^1×$/,'equal')}${o.rg<1?'×':''} · answer ${sig(o.ad)}×</small></div>
