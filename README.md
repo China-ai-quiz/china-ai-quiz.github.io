@@ -8,7 +8,7 @@ This is a draft.
 
 ## Play it
 
-Open https://cherylwu3.github.io/rsi-quiz-china/. The page is published from this repository, so a change pushed to
+Open https://china-ai-quiz.github.io/. The page is published from this repository, so a change pushed to
 `main` appears there after a minute or two. It asks search engines not to list it.
 
 To guess, drag the Chinese company's bar or type in the box beside it. The box takes numbers (5,300 or $200k), fractions (1/100),
