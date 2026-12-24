@@ -16,9 +16,13 @@ percentages (1%) and decimals. A fraction or percentage always means a share of 
 
 Scoring:
 
-- 100 for an exact guess
-- 75 for a guess 2.5× away from the actual number
-- 0 for a guess 10× or more away
+| How far off the guess is | Points |
+|---|---|
+| Within 1.25× of the right answer | 100 |
+| Up to 2× | 80 |
+| Up to 4× | 50 |
+| Up to 8× | 20 |
+| Further off | 0 |
 
 ## Answers and sources
 

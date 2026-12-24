@@ -194,7 +194,7 @@ SOFTWARE.
       <div class="collage" id="collage" role="img" aria-label="Collage of the DeepSeek, Moonshot AI, Z.ai, MiniMax, StepFun and Doubao logos on torn paper, joined by a wandering line"></div>
       <div class="lead"><h1>How big are Chinese AI&nbsp;companies?</h1><button class="button" id="start">Start <span aria-hidden="true">→</span></button></div>
     </div>
-    <div class="rules small"><p>Scoring:</p><ul><li>100 for an exact guess</li><li>75 for a guess 2.5× away from the actual number</li><li>0 for a guess 10× away from the actual number</li></ul><p id="rec" hidden>We record your guesses anonymously.</p></div>
+    <div class="rules small"><p>Points:</p><ul><li>100: within 1.25× of the right answer</li><li>80: up to 2×</li><li>50: up to 4×</li><li>20: up to 8×</li><li>0: further off</li></ul><p id="rec" hidden>We record your guesses anonymously.</p></div>
   </section>
   <section class="quiz" id="stage" hidden>
     <h2 id="qt" tabindex="-1"></h2>
@@ -445,11 +445,13 @@ function upd(typing){
   $('guess').setAttribute('aria-valuetext',q.k==='r'?rel:`${label(q,x)} ${q.u}. ${rel}`);
 }
 
+// Points for a guess at most this many times off. Within 1.25 times is 100; more than 8 times is 0.
+const BANDS=[[2,80],[4,50],[8,20]];
 function reveal(){
   const q=Q[i],ra=q.us.v/q.cn.v,rg=ratio(q,x);
-  // f is how many times off the guess is. Points: exact 100, 2 times off 80, 2.5 times 75, then 10 fewer for each further time, so 10 times off gets 0.
-  const f=Math.max(rg/ra,ra/rg),pts=Math.round(f<2?120-20*f:Math.max(0,100-10*f));
-  const verdict=f<1.25?'Spot on':`Your guess was ${sig(f).toLocaleString('en-US')}× too ${rg<ra?'high':'low'}`;
+  // f is how many times off the guess is, against the answer as shown (compute shows 50 times, not 51.4). Past "Spot on", points use the rounded figure the player sees, so "2× too high" always gets 80.
+  const an=q.ad||ra,f=Math.max(rg/an,an/rg),pts=f<=1.25?100:(BANDS.find(b=>sig(f)<=b[0])||[0,0])[1];
+  const verdict=f<=1.25?'Spot on':`Your guess was ${sig(f).toLocaleString('en-US')}× too ${rg<an?'high':'low'}`;
   res.push({t:q.t,rg,ra,ad:q.ad||ra,pts,g:x});
   const S=Math.max(1,1/rg);
   $('guess').remove();
@@ -473,7 +475,7 @@ function reveal(){
   if($('chart').getBoundingClientRect().top<0)$('qt').scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});
 }
 
-const RANKS=[[90,'China AI Oracle','Must be personally briefed by Liang Wenfeng.'],[75,'Industry Insider','Zilan and Cheryl will call you next time we have questions.'],[50,'China Watcher','Sipping an americano in a DC coffee shop and clicking “translate all to English” on WeChat.'],[25,'Normie','There’s an AI competition. The US is… probably ahead?'],[0,'Out of the Loop','At least you’ve heard of DeepSeek. Good job!']];
+const RANKS=[[90,'China AI Oracle','Must be personally briefed by Liang Wenfeng.'],[85,'Industry Insider','Zilan and Cheryl will call you next time we have questions.'],[60,'China Watcher','Sipping an americano in a DC coffee shop and clicking “translate all to English” on WeChat.'],[25,'Normie','There’s an AI competition. The US is… probably ahead?'],[0,'Out of the Loop','At least you’ve heard of DeepSeek. Good job!']];
 
 function results(){
   const tot=res.reduce((a,o)=>a+o.pts,0),pct=Math.round(100*tot/(res.length*100));
