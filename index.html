@@ -475,7 +475,7 @@ function reveal(){
   if($('chart').getBoundingClientRect().top<0)$('qt').scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});
 }
 
-const RANKS=[[90,'China AI Oracle','Must be personally briefed by Liang Wenfeng.'],[85,'Industry Insider','Zilan and Cheryl will call you next time we have questions.'],[60,'China Watcher','Sipping an americano in a DC coffee shop and clicking “translate all to English” on WeChat.'],[25,'Normie','There’s an AI competition. The US is… probably ahead?'],[0,'Out of the Loop','At least you’ve heard of DeepSeek. Good job!']];
+const RANKS=[[90,'China AI Oracle','Must be personally briefed by Liang Wenfeng.'],[70,'Industry Insider','Zilan and Cheryl will call you next time we have questions.'],[50,'China Watcher','Sipping an americano in a DC coffee shop and clicking “translate all to English” on WeChat.'],[25,'Normie','There’s an AI competition. The US is… probably ahead?'],[0,'Out of the Loop','At least you’ve heard of DeepSeek. Good job!']];
 
 function results(){
   const tot=res.reduce((a,o)=>a+o.pts,0),pct=Math.round(100*tot/(res.length*100));
