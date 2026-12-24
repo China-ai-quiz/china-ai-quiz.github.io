@@ -14,7 +14,7 @@ Open https://cherylwu3.github.io/rsi-quiz-china/. The page is published from thi
 To guess, drag the Chinese company's bar or type in the box beside it. The box takes numbers (5,300 or $200k), fractions (1/100),
 percentages (1%) and decimals. A fraction or percentage always means a share of the US company's figure.
 
-Scoring:
+Rubric:
 
 | How far off the guess is | Points |
 |---|---|
